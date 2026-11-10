@@ -1,5 +1,10 @@
 # AutoResearch
 
+## Stage 3 report
+
+See [docs/STEP_03_REPORT.md](docs/STEP_03_REPORT.md) for connector-stage acceptance results.
+
+
 AutoResearch est un outil d’aide à la revue de littérature médicale. Il collecte et analyse des publications scientifiques, produit des synthèses avec preuves vérifiables et aide à formuler des questions de recherche. Il ne fournit aucun conseil clinique.
 
 Le MVP est limité à la cardiologie. Le sous-domaine de départ proposé dans le cahier des charges est l’insuffisance cardiaque ; ce choix reste à confirmer avant la collecte d’articles et la constitution du jeu de référence.
@@ -29,3 +34,11 @@ Créer une configuration locale en copiant `.env.example` vers `.env`. Ne jamais
 ## Sources
 
 Les articles et leurs métadonnées restent soumis aux conditions d’utilisation et licences de leurs sources. Seuls les textes intégraux en accès ouvert seront utilisés. Les sorties de l’outil sont des aides à la recherche, pas des recommandations de soins.
+
+## Search connectors
+
+```powershell
+python -m autoresearch.search --source pubmed --query "heart failure[Title/Abstract]"
+python -m autoresearch.search --source europepmc --query "heart failure"
+python -m autoresearch.search --source openalex --query "heart failure"
+```

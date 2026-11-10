@@ -8,8 +8,9 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from urllib.parse import urlencode
 
-from pydantic import BaseModel, ConfigDict, Field, SecretStr
+from pydantic import ConfigDict, SecretStr
 
+from autoresearch.connectors.base import ConnectorSearchResult
 from autoresearch.http.client import HttpClient, HttpRequestError
 from autoresearch.models import Article
 
@@ -21,14 +22,9 @@ class PubMedError(RuntimeError):
     """PubMed returned a response that could not be used safely."""
 
 
-class PubMedSearchResult(BaseModel):
+class PubMedSearchResult(ConnectorSearchResult):
     model_config = ConfigDict(extra="forbid")
 
-    query: str
-    count: int = Field(ge=0)
-    ids: list[str]
-    retstart: int = Field(ge=0)
-    retmax: int = Field(ge=0)
     query_translation: str | None = None
 
 
