@@ -8,7 +8,12 @@ version = "0.1.0"
 description = "Evidence-grounded medical literature review assistant"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "alembic==1.20.1",
+    "pydantic==2.14.0",
+    "pydantic-settings==2.16.2",
+    "sqlalchemy==2.1.8",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -23,7 +28,7 @@ include = ["autoresearch*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra --basetemp=.cache/pytest-tmp"
 
 [tool.ruff]
 line-length = 100

@@ -2,11 +2,11 @@
 
 AutoResearch est un outil d’aide à la revue de littérature médicale. Il collecte et analyse des publications scientifiques, produit des synthèses avec preuves vérifiables et aide à formuler des questions de recherche. Il ne fournit aucun conseil clinique.
 
-Le MVP est limité à la cardiologie. Le sous-domaine de départ proposé dans le cahier des charges est l’insuffisance cardiaque ; ce choix reste à confirmer avant l’étape 1.
+Le MVP est limité à la cardiologie. Le sous-domaine de départ proposé dans le cahier des charges est l’insuffisance cardiaque ; ce choix reste à confirmer avant la collecte d’articles et la constitution du jeu de référence.
 
 ## État du projet
 
-Le dépôt est à l’étape 0 : initialisation. La spécification complète se trouve dans [docs/SPEC.md](docs/SPEC.md), et les décisions et questions ouvertes dans [docs/DECISIONS.md](docs/DECISIONS.md) et [QUESTIONS.md](QUESTIONS.md).
+L’étape 0 est initialisée ; l’étape 1 met en place la configuration, les contrats de données, SQLite, les clients LLM/HTTP et leurs tests. La spécification complète se trouve dans [docs/SPEC.md](docs/SPEC.md), et l’analyse, les décisions et questions ouvertes dans [docs/ANALYSE_CAHIER_DES_CHARGES.md](docs/ANALYSE_CAHIER_DES_CHARGES.md), [docs/DECISIONS.md](docs/DECISIONS.md) et [QUESTIONS.md](QUESTIONS.md).
 
 ## Prérequis
 
@@ -17,6 +17,7 @@ Le dépôt est à l’étape 0 : initialisation. La spécification complète se 
 
 ```powershell
 uv sync --extra dev
+uv run alembic upgrade head
 uv run pytest
 uv run ruff check .
 uv run mypy .
