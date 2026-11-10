@@ -1,0 +1,132 @@
+[
+  {
+    "id": "PMID:11111111",
+    "pmid": "11111111",
+    "doi": "10.1000/doi-duplicate",
+    "title": "Sacubitril valsartan and mortality in patients with chronic heart failure: a cohort study in a multicenter cardiovascular outcomes analysis of adults treated in routine practice",
+    "abstract": "Patients with chronic heart failure were followed for mortality outcomes.",
+    "authors": [
+      "A. Researcher"
+    ],
+    "year": 2022,
+    "journal": "Cardiology",
+    "study_type": "Randomized Controlled Trial",
+    "language": "eng",
+    "source": "pubmed",
+    "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "EPMC:MED:11111111",
+    "pmid": "11111111",
+    "doi": "https://doi.org/10.1000/DOI-DUPLICATE",
+    "title": "Sacubitril valsartan and mortality in patients with chronic heart failure: a cohort study in a multicenter cardiovascular outcomes analysis of adults treated in routine practice",
+    "abstract": "Extended abstract with additional information on patients and outcomes.",
+    "authors": [
+      "A. Researcher",
+      "B. Scientist"
+    ],
+    "year": 2022,
+    "journal": "Cardiology",
+    "study_type": "Randomized Controlled Trial",
+    "language": "eng",
+    "source": "europepmc",
+    "license": "CC BY",
+    "fetched_at": "2026-02-01T00:00:00Z"
+  },
+  {
+    "id": "PMID:22222222",
+    "pmid": "22222222",
+    "doi": null,
+    "title": "Empagliflozin and outcomes in hospitalized patients with heart failure",
+    "abstract": "Study of patients admitted with heart failure.",
+    "authors": [
+      "C. Author"
+    ],
+    "year": 2021,
+    "journal": "Heart Journal",
+    "study_type": "Randomized Controlled Trial",
+    "language": "eng",
+    "source": "pubmed",
+    "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "OPENALEX:W2222",
+    "pmid": "22222222",
+    "doi": "10.1000/pmid-duplicate",
+    "title": "Empagliflozin and outcomes in hospitalized patients with heart failure",
+    "abstract": "Study of patients admitted with heart failure and outcomes.",
+    "authors": [
+      "C. Author"
+    ],
+    "year": 2021,
+    "journal": "Heart Journal",
+    "study_type": "Randomized Controlled Trial",
+    "language": "en",
+    "source": "openalex",
+    "fetched_at": "2026-01-02T00:00:00Z"
+  },
+  {
+    "id": "OPENALEX:W3001",
+    "pmid": null,
+    "doi": null,
+    "title": "Sacubitril valsartan and mortality among patients with chronic heart failure a cohort study in a multicenter cardiovascular outcomes analysis of adults treated in routine practice",
+    "abstract": "Study of mortality outcomes in chronic heart failure.",
+    "authors": [
+      "D. Author"
+    ],
+    "year": 2022,
+    "journal": "Cardiology",
+    "study_type": "Randomized Controlled Trial",
+    "language": "eng",
+    "source": "openalex",
+    "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "OPENALEX:W4001",
+    "pmid": null,
+    "doi": null,
+    "title": "Dapagliflozin reduces hospitalization among patients with chronic heart failure",
+    "abstract": "A trial of dapagliflozin in chronic heart failure.",
+    "authors": [
+      "E. Author"
+    ],
+    "year": 2023,
+    "journal": "Heart Journal",
+    "study_type": "Randomized Controlled Trial",
+    "language": "eng",
+    "source": "openalex",
+    "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "OPENALEX:W5001",
+    "pmid": null,
+    "doi": null,
+    "title": "Empagliflozin reduces hospitalization among patients with chronic heart failure",
+    "abstract": "A trial of empagliflozin in chronic heart failure.",
+    "authors": [
+      "F. Author"
+    ],
+    "year": 2023,
+    "journal": "Heart Journal",
+    "study_type": "Randomized Controlled Trial",
+    "language": "eng",
+    "source": "openalex",
+    "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "OPENALEX:W6001",
+    "pmid": null,
+    "doi": null,
+    "title": "Effects of cardiac rehabilitation on exercise capacity in older adults",
+    "abstract": "Cardiac rehabilitation and functional recovery among older adults.",
+    "authors": [
+      "G. Author"
+    ],
+    "year": 2018,
+    "journal": "Rehab Research",
+    "study_type": "Observational Study",
+    "language": "fre",
+    "source": "openalex",
+    "fetched_at": "2026-01-01T00:00:00Z"
+  }
+]

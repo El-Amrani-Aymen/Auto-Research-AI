@@ -42,3 +42,11 @@ python -m autoresearch.search --source pubmed --query "heart failure[Title/Abstr
 python -m autoresearch.search --source europepmc --query "heart failure"
 python -m autoresearch.search --source openalex --query "heart failure"
 ```
+
+## Cleaning and corpus export
+
+See [docs/STEP_04_REPORT.md](docs/STEP_04_REPORT.md) for step results. Example:
+
+```powershell
+python -m autoresearch.clean --input data/search-results.json --query "heart failure" --output data/cleaned-corpus.json --year-from 2015 --language eng --study-type "Randomized Controlled Trial"
+```
