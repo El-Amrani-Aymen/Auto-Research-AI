@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE eSearchResult PUBLIC "-//NLM//DTD esearch 20060628//EN" "https://eutils.ncbi.nlm.nih.gov/eutils/dtd/20060628/esearch.dtd">
+<eSearchResult><Count>25976</Count><RetMax>1</RetMax><RetStart>0</RetStart><IdList>
+<Id>38278566</Id>
+</IdList><TranslationSet/><QueryTranslation>"congenital heart disease"[Title/Abstract] AND 2015/01/01:2026/11/10[Date - Publication]</QueryTranslation></eSearchResult>

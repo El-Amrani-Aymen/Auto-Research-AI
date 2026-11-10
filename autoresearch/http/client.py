@@ -128,17 +128,39 @@ class HttpClient:
         headers: dict[str, str] | None = None,
         cache_get: bool = False,
     ) -> object:
-        normalized_method = method.upper()
-        request_headers = {"User-Agent": self.user_agent, **(headers or {})}
-        if self.contact_email:
-            request_headers.setdefault("From", self.contact_email)
         body = (
             json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
             if payload is not None
             else None
         )
+        request_headers = dict(headers or {})
         if body is not None:
             request_headers.setdefault("Content-Type", "application/json")
+        response = self.request_bytes(
+            method,
+            url,
+            headers=request_headers,
+            body=body,
+            cache_get=cache_get,
+        )
+        try:
+            return json.loads(response.body)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise HttpRequestError("HTTP response was not valid JSON") from exc
+
+    def request_bytes(
+        self,
+        method: str,
+        url: str,
+        *,
+        headers: dict[str, str] | None = None,
+        body: bytes | None = None,
+        cache_get: bool = False,
+    ) -> HttpResponse:
+        normalized_method = method.upper()
+        request_headers = {"User-Agent": self.user_agent, **(headers or {})}
+        if self.contact_email:
+            request_headers.setdefault("From", self.contact_email)
         cache_key = self.cache.key(
             {
                 "method": normalized_method,
@@ -148,9 +170,9 @@ class HttpClient:
             }
         )
         if cache_get and normalized_method == "GET":
-            cached = self.cache.get_json(cache_key)
+            cached = self.cache.get_bytes(cache_key)
             if cached is not None:
-                return cached
+                return HttpResponse(200, {"x-cache": "hit"}, cached)
 
         for attempt in range(self.retry_attempts + 1):
             self.rate_limiter.wait()
@@ -172,13 +194,9 @@ class HttpClient:
                 continue
             if not 200 <= response.status_code < 300:
                 raise HttpRequestError(f"HTTP request failed with status {response.status_code}")
-            try:
-                result = json.loads(response.body)
-            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-                raise HttpRequestError("HTTP response was not valid JSON") from exc
             if cache_get and normalized_method == "GET":
-                self.cache.set_json(cache_key, result)
-            return result
+                self.cache.set_bytes(cache_key, response.body)
+            return response
         raise AssertionError("retry loop exited unexpectedly")
 
     def _backoff(self, attempt: int, retry_after: str | None = None) -> None:

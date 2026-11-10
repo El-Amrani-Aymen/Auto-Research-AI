@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     llm_max_tokens_per_run: int = Field(default=200_000, gt=0)
     ncbi_api_key: SecretStr | None = None
     ncbi_email: str | None = None
+    ncbi_tool: str = "AutoResearch"
     openalex_email: str | None = None
     crossref_email: str | None = None
     contact_email: str | None = None

@@ -1,0 +1,82 @@
+[
+  {
+    "case": "heart_failure",
+    "query": "heart failure[Title/Abstract]",
+    "count": 160947,
+    "pmid": "34447992",
+    "esearch_fixture": "esearch_heart_failure.xml",
+    "efetch_fixture": "efetch_heart_failure.xml"
+  },
+  {
+    "case": "atrial_fibrillation",
+    "query": "atrial fibrillation[Title/Abstract] AND anticoagulation[Title/Abstract]",
+    "count": 10472,
+    "pmid": "28506916",
+    "esearch_fixture": "esearch_atrial_fibrillation.xml",
+    "efetch_fixture": "efetch_atrial_fibrillation.xml"
+  },
+  {
+    "case": "acute_coronary_syndrome",
+    "query": "acute coronary syndrome[Title/Abstract]",
+    "count": 26041,
+    "pmid": "30947630",
+    "esearch_fixture": "esearch_acute_coronary_syndrome.xml",
+    "efetch_fixture": "efetch_acute_coronary_syndrome.xml"
+  },
+  {
+    "case": "resistant_hypertension",
+    "query": "hypertension[Title/Abstract] AND resistant[Title/Abstract]",
+    "count": 5322,
+    "pmid": "39210715",
+    "esearch_fixture": "esearch_resistant_hypertension.xml",
+    "efetch_fixture": "efetch_resistant_hypertension.xml"
+  },
+  {
+    "case": "coronary_artery_disease",
+    "query": "coronary artery disease[Title/Abstract] AND women[Title/Abstract]",
+    "count": 4514,
+    "pmid": "38573470",
+    "esearch_fixture": "esearch_coronary_artery_disease.xml",
+    "efetch_fixture": "efetch_coronary_artery_disease.xml"
+  },
+  {
+    "case": "valvular_heart_disease",
+    "query": "valvular heart disease[Title/Abstract]",
+    "count": 5051,
+    "pmid": "40878295",
+    "esearch_fixture": "esearch_valvular_heart_disease.xml",
+    "efetch_fixture": "efetch_valvular_heart_disease.xml"
+  },
+  {
+    "case": "cardiomyopathy",
+    "query": "cardiomyopathy[Title/Abstract]",
+    "count": 58481,
+    "pmid": "37622657",
+    "esearch_fixture": "esearch_cardiomyopathy.xml",
+    "efetch_fixture": "efetch_cardiomyopathy.xml"
+  },
+  {
+    "case": "cardiac_rehabilitation",
+    "query": "cardiac rehabilitation[Title/Abstract]",
+    "count": 7394,
+    "pmid": "33736829",
+    "esearch_fixture": "esearch_cardiac_rehabilitation.xml",
+    "efetch_fixture": "efetch_cardiac_rehabilitation.xml"
+  },
+  {
+    "case": "congenital_heart_disease",
+    "query": "congenital heart disease[Title/Abstract]",
+    "count": 25976,
+    "pmid": "38278566",
+    "esearch_fixture": "esearch_congenital_heart_disease.xml",
+    "efetch_fixture": "efetch_congenital_heart_disease.xml"
+  },
+  {
+    "case": "myocardial_infarction",
+    "query": "myocardial infarction[Title/Abstract] AND mortality[Title/Abstract]",
+    "count": 31644,
+    "pmid": "31170057",
+    "esearch_fixture": "esearch_myocardial_infarction.xml",
+    "efetch_fixture": "efetch_myocardial_infarction.xml"
+  }
+]

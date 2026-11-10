@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID Version="1">12345678</PMID>
+      <Article PubModel="Print">
+        <Journal>
+          <JournalIssue>
+            <PubDate><Year>2022</Year></PubDate>
+          </JournalIssue>
+          <Title>Journal of Cardiology</Title>
+        </Journal>
+        <ArticleTitle>Cardiac outcomes in <i>adults</i></ArticleTitle>
+        <ELocationID EIdType="doi" ValidYN="Y">10.1000/example.1</ELocationID>
+        <Abstract>
+          <AbstractText Label="BACKGROUND">A sample background.</AbstractText>
+          <AbstractText Label="METHODS">A sample method.</AbstractText>
+        </Abstract>
+        <AuthorList CompleteYN="Y">
+          <Author ValidYN="Y"><LastName>Example</LastName><ForeName>Jamie</ForeName><Initials>J</Initials></Author>
+          <Author ValidYN="Y"><CollectiveName>Cardiology Study Group</CollectiveName></Author>
+        </AuthorList>
+        <Language>eng</Language>
+        <PublicationTypeList><PublicationType UI="D016449">Randomized Controlled Trial</PublicationType></PublicationTypeList>
+      </Article>
+      <MedlineJournalInfo><Country>United States</Country></MedlineJournalInfo>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList>
+        <ArticleId IdType="pubmed">12345678</ArticleId>
+        <ArticleId IdType="doi">10.1000/example.1</ArticleId>
+      </ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+</PubmedArticleSet>
