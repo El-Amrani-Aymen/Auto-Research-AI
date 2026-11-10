@@ -1,0 +1,201 @@
+{
+  "validation_source": "live NLM MeSH lookup and PubMed ESearch",
+  "prompt_version": "query-planner-v1",
+  "topics": [
+    {
+      "topic": "Treatments for heart failure with preserved ejection fraction",
+      "keywords": [
+        "heart failure with preserved ejection fraction",
+        "HFpEF",
+        "HFpEF treatment"
+      ],
+      "mesh_terms": [
+        {
+          "label": "Heart Failure",
+          "uri": "http://id.nlm.nih.gov/mesh/D006333",
+          "mesh_id": "D006333"
+        }
+      ],
+      "unverified_mesh_candidates": [],
+      "pico": {
+        "p": "Adults with heart failure and preserved ejection fraction",
+        "i": "Heart failure treatments",
+        "c": "Usual care or alternative treatment",
+        "o": "Clinical outcomes"
+      },
+      "pubmed_query": "((\"Heart Failure\"[MeSH Terms]) AND (\"heart failure with preserved ejection fraction\"[Title/Abstract] OR \"HFpEF\"[Title/Abstract] OR \"HFpEF treatment\"[Title/Abstract])) AND (\"2015\"[Date - Publication] : \"3000\"[Date - Publication]) AND (english[Language] OR french[Language]) AND (\"randomized controlled trial\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort studies\"[Title/Abstract] OR \"guideline\"[Publication Type])",
+      "result_count": 851,
+      "year_from": 2015,
+      "languages": [
+        "English",
+        "French"
+      ],
+      "preferred_study_types": [
+        "Randomized Controlled Trial",
+        "Meta-Analysis",
+        "Systematic Review",
+        "Cohort Studies",
+        "Guideline"
+      ],
+      "prompt_version": "query-planner-v1",
+      "review_status": "pending",
+      "reviewed_at": null
+    },
+    {
+      "topic": "SGLT2 inhibitors and hospitalizations in heart failure",
+      "keywords": [
+        "SGLT2 inhibitors",
+        "heart failure hospitalization",
+        "sodium glucose cotransporter 2"
+      ],
+      "mesh_terms": [
+        {
+          "label": "Heart Failure",
+          "uri": "http://id.nlm.nih.gov/mesh/D006333",
+          "mesh_id": "D006333"
+        }
+      ],
+      "unverified_mesh_candidates": [],
+      "pico": {
+        "p": "Adults with heart failure",
+        "i": "SGLT2 inhibitors",
+        "c": "Placebo or usual care",
+        "o": "Hospitalization"
+      },
+      "pubmed_query": "((\"Heart Failure\"[MeSH Terms]) AND (\"SGLT2 inhibitors\"[Title/Abstract] OR \"heart failure hospitalization\"[Title/Abstract] OR \"sodium glucose cotransporter 2\"[Title/Abstract])) AND (\"2015\"[Date - Publication] : \"3000\"[Date - Publication]) AND (english[Language] OR french[Language]) AND (\"randomized controlled trial\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort studies\"[Title/Abstract] OR \"guideline\"[Publication Type])",
+      "result_count": 775,
+      "year_from": 2015,
+      "languages": [
+        "English",
+        "French"
+      ],
+      "preferred_study_types": [
+        "Randomized Controlled Trial",
+        "Meta-Analysis",
+        "Systematic Review",
+        "Cohort Studies",
+        "Guideline"
+      ],
+      "prompt_version": "query-planner-v1",
+      "review_status": "pending",
+      "reviewed_at": null
+    },
+    {
+      "topic": "Heart failure in women",
+      "keywords": [
+        "women",
+        "female",
+        "sex differences"
+      ],
+      "mesh_terms": [
+        {
+          "label": "Heart Failure",
+          "uri": "http://id.nlm.nih.gov/mesh/D006333",
+          "mesh_id": "D006333"
+        }
+      ],
+      "unverified_mesh_candidates": [],
+      "pico": {
+        "p": "Women with heart failure",
+        "i": null,
+        "c": "Men with heart failure",
+        "o": "Clinical outcomes"
+      },
+      "pubmed_query": "((\"Heart Failure\"[MeSH Terms]) AND (\"women\"[Title/Abstract] OR \"female\"[Title/Abstract] OR \"sex differences\"[Title/Abstract])) AND (\"2015\"[Date - Publication] : \"3000\"[Date - Publication]) AND (english[Language] OR french[Language]) AND (\"randomized controlled trial\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort studies\"[Title/Abstract] OR \"guideline\"[Publication Type])",
+      "result_count": 824,
+      "year_from": 2015,
+      "languages": [
+        "English",
+        "French"
+      ],
+      "preferred_study_types": [
+        "Randomized Controlled Trial",
+        "Meta-Analysis",
+        "Systematic Review",
+        "Cohort Studies",
+        "Guideline"
+      ],
+      "prompt_version": "query-planner-v1",
+      "review_status": "pending",
+      "reviewed_at": null
+    },
+    {
+      "topic": "Telemonitoring and readmission in heart failure",
+      "keywords": [
+        "heart failure telemonitoring",
+        "remote monitoring heart failure",
+        "heart failure readmission"
+      ],
+      "mesh_terms": [
+        {
+          "label": "Heart Failure",
+          "uri": "http://id.nlm.nih.gov/mesh/D006333",
+          "mesh_id": "D006333"
+        }
+      ],
+      "unverified_mesh_candidates": [],
+      "pico": {
+        "p": "Patients with heart failure",
+        "i": "Telemonitoring",
+        "c": "Usual follow-up",
+        "o": "Readmission"
+      },
+      "pubmed_query": "((\"Heart Failure\"[MeSH Terms]) AND (\"heart failure telemonitoring\"[Title/Abstract] OR \"remote monitoring heart failure\"[Title/Abstract] OR \"heart failure readmission\"[Title/Abstract])) AND (\"2015\"[Date - Publication] : \"3000\"[Date - Publication]) AND (english[Language] OR french[Language]) AND (\"randomized controlled trial\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort studies\"[Title/Abstract] OR \"guideline\"[Publication Type])",
+      "result_count": 25,
+      "year_from": 2015,
+      "languages": [
+        "English",
+        "French"
+      ],
+      "preferred_study_types": [
+        "Randomized Controlled Trial",
+        "Meta-Analysis",
+        "Systematic Review",
+        "Cohort Studies",
+        "Guideline"
+      ],
+      "prompt_version": "query-planner-v1",
+      "review_status": "pending",
+      "reviewed_at": null
+    },
+    {
+      "topic": "Heart failure in older adults and frailty",
+      "keywords": [
+        "frailty",
+        "aged",
+        "older adults"
+      ],
+      "mesh_terms": [
+        {
+          "label": "Heart Failure",
+          "uri": "http://id.nlm.nih.gov/mesh/D006333",
+          "mesh_id": "D006333"
+        }
+      ],
+      "unverified_mesh_candidates": [],
+      "pico": {
+        "p": "Older adults with heart failure and frailty",
+        "i": null,
+        "c": null,
+        "o": "Clinical outcomes"
+      },
+      "pubmed_query": "((\"Heart Failure\"[MeSH Terms]) AND (\"frailty\"[Title/Abstract] OR \"aged\"[Title/Abstract] OR \"older adults\"[Title/Abstract])) AND (\"2015\"[Date - Publication] : \"3000\"[Date - Publication]) AND (english[Language] OR french[Language]) AND (\"randomized controlled trial\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort studies\"[Title/Abstract] OR \"guideline\"[Publication Type])",
+      "result_count": 422,
+      "year_from": 2015,
+      "languages": [
+        "English",
+        "French"
+      ],
+      "preferred_study_types": [
+        "Randomized Controlled Trial",
+        "Meta-Analysis",
+        "Systematic Review",
+        "Cohort Studies",
+        "Guideline"
+      ],
+      "prompt_version": "query-planner-v1",
+      "review_status": "pending",
+      "reviewed_at": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE eSearchResult PUBLIC "-//NLM//DTD esearch 20060628//EN" "https://eutils.ncbi.nlm.nih.gov/eutils/dtd/20060628/esearch.dtd">
+<eSearchResult><Count>25</Count><RetMax>1</RetMax><RetStart>0</RetStart><IdList>
+<Id>36356631</Id>
+</IdList><TranslationSet/><QueryTranslation>"Heart Failure"[MeSH Terms] AND ("heart failure telemonitoring"[Title/Abstract] OR "heart failure readmission"[Title/Abstract]) AND 2015/01/01:3000/12/31[Date - Publication] AND ("english"[Language] OR "french"[Language]) AND ("randomized controlled trial"[Publication Type] OR "meta-analysis"[Publication Type] OR "systematic review"[Publication Type] OR "cohort studies"[Title/Abstract] OR "guideline"[Publication Type])</QueryTranslation><WarningList><QuotedPhraseNotFound>"remote monitoring heart failure"[Title/Abstract]</QuotedPhraseNotFound></WarningList></eSearchResult>

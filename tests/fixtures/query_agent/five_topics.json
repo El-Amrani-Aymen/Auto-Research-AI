@@ -1,0 +1,87 @@
+[
+  {
+    "topic": "Treatments for heart failure with preserved ejection fraction",
+    "keywords": [
+      "heart failure with preserved ejection fraction",
+      "HFpEF",
+      "HFpEF treatment"
+    ],
+    "mesh_candidates": [
+      "Heart Failure"
+    ],
+    "pico": {
+      "p": "Adults with heart failure and preserved ejection fraction",
+      "i": "Heart failure treatments",
+      "c": "Usual care or alternative treatment",
+      "o": "Clinical outcomes"
+    }
+  },
+  {
+    "topic": "SGLT2 inhibitors and hospitalizations in heart failure",
+    "keywords": [
+      "SGLT2 inhibitors",
+      "heart failure hospitalization",
+      "sodium glucose cotransporter 2"
+    ],
+    "mesh_candidates": [
+      "Heart Failure"
+    ],
+    "pico": {
+      "p": "Adults with heart failure",
+      "i": "SGLT2 inhibitors",
+      "c": "Placebo or usual care",
+      "o": "Hospitalization"
+    }
+  },
+  {
+    "topic": "Heart failure in women",
+    "keywords": [
+      "women",
+      "female",
+      "sex differences"
+    ],
+    "mesh_candidates": [
+      "Heart Failure"
+    ],
+    "pico": {
+      "p": "Women with heart failure",
+      "i": null,
+      "c": "Men with heart failure",
+      "o": "Clinical outcomes"
+    }
+  },
+  {
+    "topic": "Telemonitoring and readmission in heart failure",
+    "keywords": [
+      "heart failure telemonitoring",
+      "remote monitoring heart failure",
+      "heart failure readmission"
+    ],
+    "mesh_candidates": [
+      "Heart Failure"
+    ],
+    "pico": {
+      "p": "Patients with heart failure",
+      "i": "Telemonitoring",
+      "c": "Usual follow-up",
+      "o": "Readmission"
+    }
+  },
+  {
+    "topic": "Heart failure in older adults and frailty",
+    "keywords": [
+      "frailty",
+      "aged",
+      "older adults"
+    ],
+    "mesh_candidates": [
+      "Heart Failure"
+    ],
+    "pico": {
+      "p": "Older adults with heart failure and frailty",
+      "i": null,
+      "c": null,
+      "o": "Clinical outcomes"
+    }
+  }
+]

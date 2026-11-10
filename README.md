@@ -50,3 +50,13 @@ See [docs/STEP_04_REPORT.md](docs/STEP_04_REPORT.md) for step results. Example:
 ```powershell
 python -m autoresearch.clean --input data/search-results.json --query "heart failure" --output data/cleaned-corpus.json --year-from 2015 --language eng --study-type "Randomized Controlled Trial"
 ```
+
+## Query planning
+
+Review a generated topic plan interactively; configure an LLM provider and `NCBI_EMAIL` in the local `.env` first:
+
+```powershell
+python -m autoresearch.query --topic "SGLT2 inhibitors and hospitalizations in heart failure"
+```
+
+The CLI saves only plans you accept. See [docs/STEP_05_REPORT.md](docs/STEP_05_REPORT.md).
