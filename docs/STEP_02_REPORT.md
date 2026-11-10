@@ -25,12 +25,12 @@
 ## D?cisions prises
 
 - Le connecteur utilise ESearch puis EFetch avec le client HTTP partag?, sans nouvelle d?pendance.
-- Les dix sujets de fixture couvrent plusieurs pathologies cardiaques, selon la pr?f?rence de l?utilisateur. Le sous-domaine unique du MVP reste ? choisir selon B13.1.
+- Les dix sujets de fixture couvrent plusieurs pathologies cardiaques, selon la pr?f?rence de l?utilisateur. Le sous-domaine unique du MVP est l?insuffisance cardiaque, choisi par d?l?gation explicite de l?utilisateur ; les autres sujets restent des cas de test du connecteur.
 - Les appels respectent la limitation de d?bit configur?e ; une cl? API NCBI reste facultative.
 
 ## Questions ouvertes
 
-- Quel sous-domaine cardiaque unique retenir comme sujet de d?part du MVP et du jeu de r?f?rence ?
+- Aucune question de p?rim?tre pour le d?marrage du MVP ; l?insuffisance cardiaque est retenue.
 
 ## Risques constat?s
 
