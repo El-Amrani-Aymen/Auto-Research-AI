@@ -56,6 +56,16 @@ class ExtractionCard(ContractModel):
     country: str | None = None
     limitations: list[str] = Field(default_factory=list)
     future_work: list[str] = Field(default_factory=list)
+    condition_subtype: str | None = None
+    lvef_range: str | None = None
+    nyha_class: str | None = None
+    intervention_class: str | None = None
+    primary_endpoint: str | None = None
+    follow_up_duration: str | None = None
+    sex_distribution: str | None = None
+    age_range: str | None = None
+    funding_source: str | None = None
+    setting: str | None = None
     evidence: list[FieldEvidence] = Field(default_factory=list)
     status: Literal["complete", "partial", "failed"] = "partial"
 
@@ -72,6 +82,16 @@ class ExtractionCard(ContractModel):
             "country",
             "limitations",
             "future_work",
+            "condition_subtype",
+            "lvef_range",
+            "nyha_class",
+            "intervention_class",
+            "primary_endpoint",
+            "follow_up_duration",
+            "sex_distribution",
+            "age_range",
+            "funding_source",
+            "setting",
         )
         missing = [
             field
