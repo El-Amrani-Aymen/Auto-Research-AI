@@ -1,0 +1,201 @@
+{
+  "evaluation_date": "2026-12-21",
+  "status": "provisional_software_validation",
+  "clinical_or_expert_validation": false,
+  "runtime_data_is_synthetic": true,
+  "evaluation_data_note": "Baseline comparison metrics still come from synthetic fixtures. Separate end-to-end runs used both a synthetic candidate and the real cardiology thesis recorded below; neither run supplies human reference labels or expert validation.",
+  "methods": [
+    {
+      "name": "LLM_only",
+      "status": "not_evaluated",
+      "precision": null,
+      "recall": null,
+      "faithfulness": null,
+      "valid_citation_rate": null,
+      "elapsed_seconds": null,
+      "cost": null,
+      "reason": "No human-annotated 30-document reference set or real model run is available."
+    },
+    {
+      "name": "simple_RAG",
+      "status": "synthetic_retrieval_test_only",
+      "dataset": "tests/fixtures/rag/benchmark.json",
+      "questions": 10,
+      "expected_passages_in_top_5": 10,
+      "hit_rate_at_5": 1.0,
+      "precision": null,
+      "recall": null,
+      "faithfulness": null,
+      "valid_citation_rate": null,
+      "elapsed_seconds": null,
+      "cost": null,
+      "generalizable_performance_claim": false
+    },
+    {
+      "name": "multi_agent_pipeline",
+      "status": "synthetic_contract_tests_only",
+      "corrupted_outputs_detected": 20,
+      "corrupted_outputs_tested": 20,
+      "corruption_detection_rate": 1.0,
+      "valid_fixture_outputs_rejected": 0,
+      "valid_fixture_outputs_tested": 1,
+      "precision": null,
+      "recall": null,
+      "faithfulness": null,
+      "valid_citation_rate": null,
+      "elapsed_seconds": null,
+      "cost": null,
+      "generalizable_performance_claim": false
+    }
+  ],
+  "critical_module_test_coverage": {
+    "autoresearch.cleaning": 93.67,
+    "autoresearch.extraction": 86.36,
+    "autoresearch.verification": 91.04,
+    "combined_percent": 91.49,
+    "covered_statements": 344,
+    "total_statements": 376,
+    "source": "evaluation/results/coverage.json"
+  },
+  "missing_evaluation_inputs": [
+    "30 human-annotated real thesis/article documents",
+    "supervisor-approved extraction F1 threshold",
+    "expert ratings of research gaps and PICO proposals",
+    "five to ten user-study participants",
+    "real LLM latency and cost measurements"
+  ],
+  "end_to_end_smoke_test": {
+    "validation_date": "2026-12-21",
+    "status": "completed_with_partial_source_coverage",
+    "artifact_directory": "data/runs/20261216T082400Z-c77ac0e9",
+    "model": "Qwen3 4B Instruct via local Ollama, 32768-token context",
+    "candidate_document": {
+      "file": "these_candidate_test_autoresearch.pdf",
+      "synthetic": true,
+      "pages": 7
+    },
+    "topic": "heart failure telemonitoring readmission",
+    "source_collection_started_at": "2026-12-16T08:24:00.127092Z",
+    "source_returns": {
+      "HAL/TEL": 0,
+      "PubMed": 10,
+      "OpenAlex": 10
+    },
+    "source_errors": {
+      "Europe PMC": "HTTP 503 after retries"
+    },
+    "extraction_cards": {
+      "total": 21,
+      "complete": 0,
+      "partial": 17,
+      "failed": 4
+    },
+    "synthesis": {
+      "themes": 8,
+      "claims": 8,
+      "exact_quote_and_chunk_id_check": "passed for all 8 claims; 0 integrity issues",
+      "semantic_review_required": true,
+      "manual_audit_issue": "One claim says 30-day readmission while its supporting quotation reports 180-day readmissions."
+    },
+    "research_gaps": {
+      "verified": 0,
+      "proposals": 0
+    },
+    "manifest": {
+      "duration_seconds": 352.9,
+      "llm_provider_calls": 87,
+      "note": "Counts include checkpointed attempts and retries."
+    },
+    "generalizable_performance_claim": false
+  },
+  "real_thesis_run": {
+    "validation_date": "2026-12-21",
+    "status": "completed_with_unverified_gap_candidates",
+    "artifact_directory": "data/runs/20261221T101124Z-e9301105",
+    "model": "Qwen3 4B Instruct via local Ollama, 32768-token context",
+    "candidate_document": {
+      "file": "these387-25.pdf",
+      "real_thesis": true,
+      "pages": 257,
+      "text_extractable_pages": 254,
+      "topic_from_cover": "Right-sided heart failure epidemiology and management",
+      "pdf_metadata_conflicts_with_cover": true
+    },
+    "source_returns": {
+      "HAL/TEL": 0,
+      "PubMed": 10,
+      "OpenAlex": 10
+    },
+    "source_errors": {
+      "Europe PMC": "HTTP 404"
+    },
+    "prior_theses_found": 0,
+    "extraction_cards": {
+      "total": 21,
+      "complete": 0,
+      "partial": 16,
+      "failed": 5,
+      "candidate_thesis_card": "partial; 6 fields with exact evidence from candidate pages 50, 55 and 56",
+      "candidate_extraction_method": "Qwen3 4B Instruct via local Ollama on three deterministically selected thesis passages; every returned citation passed exact chunk validation."
+    },
+    "synthesis": {
+      "themes": 4,
+      "claims": 4,
+      "context_selection": "At most 12 lexically selected passages and 30000 characters; not exhaustive.",
+      "exact_quote_and_chunk_id_check": "passed for all 4 claims; 0 integrity issues",
+      "semantic_review_required": true,
+      "manual_audit_issue": "One claim states clinical signs do not reliably correlate with echocardiographic features, but its source says the relationship is poorly understood and describes investigation of concordance as a study goal, not a finding."
+    },
+    "research_gaps": {
+      "verified": 0,
+      "unverified_candidates": 9,
+      "multi_document_candidates": 1,
+      "proposals": 0,
+      "key_candidate": {
+        "description": "Insufficient conclusive evidence on interventions targeting right-sided/right-ventricular heart failure",
+        "supporting_sources": [
+          "PMID:26995592",
+          "OPENALEX:W2797100168"
+        ],
+        "negative_search": {
+          "sources": [
+            "PubMed",
+            "Europe PMC",
+            "OpenAlex"
+          ],
+          "query": "((\"right ventricular failure\" OR \"right-sided heart failure\") AND (treatment OR therapy OR intervention) AND (trial OR prospective OR randomized))",
+          "hits": 33039,
+          "complete": true,
+          "verified": false
+        },
+        "interpretation": "Unverified: the query returned many records and did not establish absence of prior work."
+      }
+    },
+    "manifest": {
+      "duration_seconds": 700.4,
+      "llm_provider_calls": 78,
+      "note": "Includes checkpointed attempts; final gap analysis reused collected sources and ran the negative search."
+    },
+    "generalizable_performance_claim": false,
+    "candidate_extraction": {
+      "status": "partial",
+      "fields_with_exact_evidence": [
+        "objective",
+        "population",
+        "sample_size",
+        "age_range",
+        "sex_distribution",
+        "setting"
+      ],
+      "source_chunks": [
+        "candidate:dc1761423bb9fa63:page-50:1",
+        "candidate:dc1761423bb9fa63:page-55:1",
+        "candidate:dc1761423bb9fa63:page-56:1"
+      ],
+      "exhaustive_review": false,
+      "selection_limit": 3,
+      "note": "The extraction covers selected methods/results pages, not every text-bearing page of the candidate PDF."
+    }
+  },
+  "interpretation": "The project now surfaces nine evidence-backed but unverified research-gap candidates from the real thesis/literature run. One candidate has two independent supporting documents, but a complete negative search returned 33,039 records, so novelty is not established and no PICO proposal was generated. The evidence and scope require refinement and expert review."
+}

@@ -32,11 +32,23 @@ class Article(ContractModel):
     fetched_at: datetime
 
 
+class GapResearchContext(ContractModel):
+    """Bibliographic records fetched for a selected gap report."""
+
+    query: str = Field(min_length=1)
+    searched_at: datetime
+    source_counts: dict[str, int] = Field(default_factory=dict)
+    fetched_counts: dict[str, int] = Field(default_factory=dict)
+    articles: list[Article] = Field(default_factory=list)
+    errors: list[str] = Field(default_factory=list)
+
+
 class Chunk(ContractModel):
     chunk_id: str = Field(min_length=1)
     article_id: str = Field(min_length=1)
     section: str = Field(min_length=1)
     text: str = Field(min_length=1)
+    metadata: dict[str, str | int | float | bool] = Field(default_factory=dict)
 
 
 class FieldEvidence(ContractModel):
@@ -116,6 +128,25 @@ class Claim(ContractModel):
 class NegativeSearch(ContractModel):
     query: str = Field(min_length=1)
     hits: int = Field(ge=0)
+    executed: bool = False
+    complete: bool = False
+    sources: list[str] = Field(default_factory=list)
+    source_counts: dict[str, int] = Field(default_factory=dict)
+    reviewed_records: int = Field(default=0, ge=0)
+    lexical_candidates: list[str] = Field(default_factory=list)
+    excluded_same_cohort: list[str] = Field(default_factory=list)
+    errors: list[str] = Field(default_factory=list)
+    searched_at: datetime | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_legacy_direct_matches(cls, value: object) -> object:
+        if isinstance(value, dict) and "direct_matches" in value:
+            migrated = dict(value)
+            legacy = migrated.pop("direct_matches")
+            migrated.setdefault("lexical_candidates", legacy)
+            return migrated
+        return value
 
 
 class GapScores(ContractModel):
@@ -138,6 +169,16 @@ class Gap(ContractModel):
     def verified_gap_has_two_evidence_items(self) -> Gap:
         if self.status == "verified" and len(self.evidence) < 2:
             raise ValueError("a verified gap requires at least two evidence items")
+        if self.status == "verified" and (
+            not self.negative_search.executed
+            or not self.negative_search.complete
+            or self.negative_search.hits != 0
+            or self.negative_search.lexical_candidates
+            or self.negative_search.searched_at is None
+        ):
+            raise ValueError(
+                "a verified gap requires a dated complete search with no lexical candidates"
+            )
         return self
 
 
@@ -163,4 +204,6 @@ class RunManifest(ContractModel):
     prompt_versions: dict[str, str] = Field(default_factory=dict)
     params: dict[str, object] = Field(default_factory=dict)
     started_at: datetime
+    duration_seconds: float = Field(ge=0)
+    llm_provider_calls: int = Field(ge=0)
     config_hash: str = Field(min_length=1)

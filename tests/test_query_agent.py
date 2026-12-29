@@ -171,7 +171,7 @@ def test_final_plan_drops_unverified_mesh_candidates(tmp_path: Path) -> None:
     assert plan.unverified_mesh_candidates == ["Made Up Cardiac Descriptor"]
     assert "Made Up" not in plan.pubmed_query
     assert plan.result_count == 3
-    assert plan.prompt_version == "query-planner-v1"
+    assert plan.prompt_version == "query-planner-v2"
 
 
 def test_invalid_llm_json_uses_existing_r6_failure_path(tmp_path: Path) -> None:

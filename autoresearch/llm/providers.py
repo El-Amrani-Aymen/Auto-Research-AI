@@ -84,18 +84,28 @@ class OpenAICompatibleProvider:
 class OllamaProvider:
     """Adapter for Ollama's native POST /api/chat endpoint."""
 
-    def __init__(self, http: HttpClient, *, base_url: str = "http://localhost:11434") -> None:
+    def __init__(
+        self,
+        http: HttpClient,
+        *,
+        base_url: str = "http://localhost:11434",
+        context_tokens: int = 16_384,
+    ) -> None:
         self.http = http
         self.url = f"{base_url.rstrip('/')}/api/chat"
-        self.cache_identity = self.url
+        self.context_tokens = context_tokens
+        self.cache_identity = f"{self.url}|structured-think-off-v1|ctx={context_tokens}"
 
     def complete(self, prompt: str, *, model: str, params: dict[str, Any]) -> ProviderResponse:
         request_params = dict(params)
         max_tokens = request_params.pop("max_output_tokens", None)
         json_schema = request_params.pop("json_schema", None)
         options = dict(request_params.pop("options", {}))
+        options.setdefault("num_ctx", self.context_tokens)
         if max_tokens is not None:
             options["num_predict"] = max_tokens
+        if isinstance(json_schema, dict):
+            request_params.setdefault("think", False)
         payload: dict[str, Any] = {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],

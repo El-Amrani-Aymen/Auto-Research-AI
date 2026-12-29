@@ -1,0 +1,647 @@
+\documentclass[12pt,a4paper,oneside]{article}
+% Fichier autonome Overleaf. pdfLaTeX et LuaLaTeX sont pris en charge.
+\usepackage[table]{xcolor}
+\usepackage[a4paper,margin=2.5cm,headheight=16pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{}
+\fi
+\usepackage[french]{babel}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{tocloft}
+
+\definecolor{reportgray}{gray}{0.96}
+\hypersetup{colorlinks=false,pdftitle={Rapport de PFA -- AutoResearch},pdfauthor={EMSI -- IADATA}}
+\urlstyle{same}
+\setlength{\parindent}{0.8cm}
+\setlength{\parskip}{6pt}
+\setstretch{1.5}
+\setlist[itemize]{leftmargin=1.2cm,itemsep=2pt,topsep=3pt,label=\textbullet}
+\setlist[enumerate]{leftmargin=1.2cm,itemsep=2pt,topsep=3pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\titleformat{\section}[display]{\Needspace{6\baselineskip}\normalfont\bfseries\centering\Large}{Chapitre \thesection :}{0.4em}{}
+\titleformat{\subsection}{\Needspace{4\baselineskip}\normalfont\bfseries\large}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\Needspace{3\baselineskip}\normalfont\bfseries\normalsize}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{18pt}
+\titlespacing*{\subsection}{0pt}{14pt}{7pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{5pt}
+\captionsetup{font=small,labelfont=bf,position=bottom}
+\newtcolorbox{notdone}{colback=reportgray,colframe=black,boxrule=.5pt,arc=0mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newcommand{\nonrealise}[2]{\begin{notdone}\textbf{#1.} #2\end{notdone}}
+\newcommand{\fichier}[1]{\texttt{\nolinkurl{#1}}}
+\newcommand{\caslabel}[1]{\textbf{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[L]{\small AutoResearch -- PFA IADATA}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{\ifnum\value{section}>0 Chapitre \thesection\ -- #1\else #1\fi}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small AutoResearch -- PFA IADATA}\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% Page de garde
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\IfFileExists{logo_emsi.png}{\includegraphics[width=3.2cm]{logo_emsi.png}}{\fbox{\parbox[c][2.2cm][c]{3.2cm}{\centering Logo EMSI}}}\\[0.8cm]
+{\Large\bfseries PROJET DE FIN D'ANNÉE\par}
+\vspace{0.25cm}
+{\large 5\textsuperscript{ème} Année en Ingénierie Informatique et Réseaux\par}
+{\large Option : IADATA\par}
+{\large Intelligence Artificielle et Science des Données\par}
+\vspace{1.6cm}
+\rule{0.82\textwidth}{0.6pt}\\[0.45cm]
+{\LARGE\bfseries AutoResearch\par}
+\vspace{0.3cm}
+{\Large Revue de littérature médicale en cardiologie et propositions de pistes de recherche à partir d'une thèse candidate\par}
+\vspace{0.45cm}
+\rule{0.82\textwidth}{0.6pt}
+\end{center}
+\vspace{1.1cm}
+\begin{flushleft}
+\textbf{RÉALISÉ PAR}\\
+Prénom et Nom : \textit{[À compléter]}\\[0.8cm]
+\textbf{TUTEUR -- ENCADRANT PÉDAGOGIQUE}\\
+Nom : \textit{[À compléter]}
+\end{flushleft}
+\vfill
+\begin{center}
+Année universitaire : \textit{20xx / 20xx}
+\end{center}
+\end{titlepage}
+
+% Pages préliminaires sans pagination arabe
+\pagenumbering{Roman}
+\section*{Dédicaces}
+\addcontentsline{toc}{section}{Dédicaces}
+\vspace*{3cm}
+\begin{center}
+\textit{[Espace réservé à une dédicace personnelle. Cette page peut être supprimée si elle n'est pas souhaitée.]}
+\end{center}
+\clearpage
+
+\section*{Remerciements}
+\addcontentsline{toc}{section}{Remerciements}
+Nous remercions notre encadrant pédagogique pour son accompagnement et ses retours au cours du projet. Nous remercions également les enseignants de l'EMSI pour les connaissances mobilisées dans ce travail. Enfin, nous remercions les personnes qui contribueront à la revue académique et à l'évaluation du prototype.\\
+\textit{[À personnaliser avant le dépôt final.]}
+\clearpage
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+% La pagination du rapport commence à l'introduction générale.
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\section*{Introduction générale}
+\addcontentsline{toc}{section}{Introduction générale}
+Les étudiants qui préparent un travail de recherche doivent repérer les études antérieures, comparer leurs méthodes et résultats, puis formuler une question qui mérite d'être examinée. En cardiologie, cette préparation implique de consulter plusieurs sources bibliographiques et des dépôts de thèses, tout en conservant une trace vérifiable des documents utilisés. La masse de références et l'hétérogénéité des notices rendent cette tâche exigeante.
+
+Notre projet porte sur la conception d'AutoResearch, un prototype logiciel qui part d'une thèse candidate ou d'un sujet saisi, recherche des articles et des thèses accessibles, organise des passages probants et aide à dégager des lacunes possibles. La problématique est la suivante : comment assister un étudiant dans la préparation d'une revue de littérature médicale et la formulation de pistes de recherche, tout en gardant la provenance documentaire visible et en signalant les limites de couverture ?
+
+Le présent rapport décrit l'étude du cadre et de l'existant au chapitre 1, les besoins et cas d'utilisation au chapitre 2, la conception et ses limites documentaires au chapitre 3, puis la réalisation technique et les quatorze étapes de développement au chapitre 4. Une conclusion générale présente l'état atteint et les validations qui restent à conduire. Les chapitres ou sections non finalisés sont conservés et explicitement signalés.
+
+\clearpage
+\section{Présentation du cadre de projet}
+\subsection{Introduction}
+Ce chapitre situe le projet, décrit les outils existants qui répondent partiellement au besoin, expose la solution proposée et présente une démarche de développement adaptée au prototype. Le dépôt consulté ne documente pas d'entreprise d'accueil distincte ; les informations institutionnelles sont donc limitées aux éléments de page de garde fournis dans la consigne.
+
+\subsection{Présentation de la société d'accueil}
+\nonrealise{Partie non réalisée à ce stade}{Le projet est présenté comme un PFA académique de l'EMSI, option IADATA. Aucune société d'accueil, convention, équipe industrielle ou fiche d'entreprise n'a été trouvée dans le dépôt. Cette section devra être complétée si le projet est rattaché à une structure d'accueil ; sinon, l'étude de l'existant ci-dessous constitue le cadre de comparaison du projet.}
+
+\subsection{Étude de l'existant}
+\subsubsection{Description de l'existant}
+PubMed, Europe PMC et OpenAlex proposent des catalogues et interfaces de recherche de publications, tandis que HAL/TEL permet de retrouver des dépôts de travaux et de thèses. Ces services sont des sources documentaires indépendantes ; ils ne constituent pas, à eux seuls, une chaîne qui part d'une thèse candidate, harmonise les notices, extrait des passages justificatifs, compare les limites et prépare un rapport académique. Les documentations officielles décrivent leurs accès programmatiques \cite{ncbi,europepmc,openalex,hal}.
+
+\subsubsection{Critique de l'existant}
+La recherche séparée dans plusieurs bases impose de reformuler et relancer les requêtes, puis de consolider les résultats. Les champs disponibles diffèrent d'une source à l'autre et peuvent être incomplets. Un résultat retrouvé n'apporte pas automatiquement une interprétation correcte, et une absence de résultat dans une requête particulière ne prouve pas l'absence universelle de travaux. Enfin, un outil bibliographique général ne garantit ni l'exhaustivité des thèses accessibles, ni l'évaluation de la pertinence d'une lacune.
+
+\subsubsection{Solution proposée et positionnement}
+AutoResearch orchestre plusieurs sources, normalise les notices dans un modèle commun, découpe les documents en passages, exige des citations associées aux valeurs extraites et vérifie leur présence textuelle. Le système peut proposer des questions PICO lorsque les conditions définies dans le code sont remplies. Sa contribution visée est l'intégration traçable d'un parcours « thèse candidate vers corpus, preuves, lacunes possibles et pistes », et non une affirmation d'originalité scientifique. Cette proposition n'a pas encore été comparée par une étude formelle avec les plateformes existantes.
+
+\subsection{Choix du modèle de développement}
+Le dépôt matérialise une démarche incrémentale en quatorze étapes, avec rapports, critères d'acceptation et validation humaine attendue entre étapes. Cette organisation se rapproche d'un développement agile par incréments, complété par des pratiques MLOps de traçabilité : versions de prompts, schémas de sortie, manifestes, paramètres, checkpoints et tests isolés. CRISP-DM n'est pas déclaré comme méthodologie suivie dans le dépôt ; nous ne l'attribuons donc pas au projet. Le découpage logiciel en étapes ne remplace pas l'évaluation d'un modèle sur données annotées.
+
+\subsection{Planning prévisionnel et état d'avancement}
+Le tableau 1 donne l'ordre documenté des étapes. Les rapports et journaux locaux ne fournissent pas de dates d'exécution certaines pour toutes les étapes ; seules les dates de commits visibles sont affectées aux premières étapes. La mention « à confirmer » évite d'inférer un calendrier à partir de l'ordre des fichiers.
+
+\begin{longtable}{p{0.9cm}p{6.1cm}p{2.5cm}p{4.0cm}}
+\caption{Planning des étapes et avancement constaté}\label{tab:planning}\\
+\toprule
+N\textsuperscript{o} & Étape & Statut & Date / suite\\
+\midrule
+\endfirsthead
+\toprule N\textsuperscript{o} & Étape & Statut & Date / suite\\\midrule
+\endhead
+1 & Fondations & Réalisé & Commit du 10/11/2026\\
+2 & Connecteur PubMed & Réalisé & Commit du 10/11/2026\\
+3 & Connecteurs Europe PMC et OpenAlex & Réalisé & Commit du 10/11/2026\\
+4 & Nettoyage et classement & Réalisé & Commit du 10/11/2026\\
+5 & Préparation des requêtes & Réalisé & Commit du 10/11/2026\\
+6 & Extraction structurée & Réalisé & Commit du 10/11/2026\\
+7 & Embeddings et recherche RAG & Réalisé (code) & Date exacte à confirmer\\
+8 & Synthèse ancrée & Réalisé (code) & Date exacte à confirmer\\
+9 & Vérification des références & Réalisé (code) & Date exacte à confirmer\\
+10 & Détection de lacunes possibles & Réalisé (code) & Date exacte à confirmer\\
+11 & Parcours de thèse candidate & Réalisé (code) & Date exacte à confirmer\\
+12 & API FastAPI et interface Streamlit & Réalisé (code) & Date exacte à confirmer\\
+13 & Docker et démonstration hors ligne & Partiel & Build/runtime à vérifier\\
+14 & Évaluation et documentation & Partiel & Évaluation métier à réaliser\\
+15 & Essai complet sur une thèse candidate & À faire & Nécessite PDF et LLM réel\\
+16 & Jeu annoté, revue experte et étude utilisateur & À faire & Protocole à définir avec l'encadrant\\
+17 & Validation Docker et CI distante & À faire / non vérifié & Moteur Docker et remote Git requis\\
+\bottomrule
+\end{longtable}
+
+L'historique Git local liste les commits d'initialisation, puis les étapes 1 à 6, tous datés du 10 novembre 2026 ; les commits associés aux étapes 7 à 14 ne sont pas présents dans l'historique inspecté. Les rapports 7 à 14 existent néanmoins dans l'arbre de travail. Leur date exacte est à confirmer.
+
+\subsection{Conclusion}
+Le projet répond à un besoin de consolidation et de traçabilité documentaire qui dépasse la recherche isolée dans une base. Le développement est organisé par étapes et le périmètre est explicite. La comparaison systématique aux solutions existantes, les validations métier et les dates complètes de réalisation restent à confirmer.
+
+\clearpage
+\section{Spécification des besoins}
+\subsection{Introduction}
+Nous spécifions ici les besoins visibles dans le cahier des charges, le README, les contrats de données et les routes de l'application. Nous séparons les fonctions présentes dans le code de la validation de leur utilité métier, qui reste à conduire.
+
+\subsection{Besoins fonctionnels}
+\subsubsection{Besoins globaux}
+\begin{enumerate}[label=BF\arabic*.]
+  \item Importer une thèse candidate au format PDF textuel ou accepter un sujet saisi pour une recherche exploratoire.
+  \item Préparer une requête bibliographique, contrôler les termes MeSH proposés et permettre une approbation humaine du plan.
+  \item Rechercher les thèses antérieures dans HAL/TEL et les publications dans PubMed, Europe PMC et OpenAlex.
+  \item Normaliser, filtrer, dédoublonner et classer les résultats.
+  \item Extraire des informations structurées et relier chaque valeur à une citation exacte d'un chunk identifié.
+  \item Indexer les passages et retrouver les éléments pertinents pour une question.
+  \item Produire une synthèse et des lacunes possibles traçables, puis vérifier citations et références.
+  \item Générer des pistes PICO si les critères de preuves sont remplis, ou signaler l'insuffisance de preuves.
+  \item Exporter les résultats en JSON, Markdown, Word, PDF et BibTeX.
+\end{enumerate}
+
+\subsubsection{Sous-besoins fonctionnels}
+Les contraintes de sous-fonctions sont codées dans les modèles : les sorties structurées interdisent les propriétés inattendues ; toute extraction non nulle exige une preuve ; un gap vérifié requiert au moins deux éléments de preuve issus de documents distincts ainsi qu'une recherche négative exécutée, complète, datée et sans résultat. L'API exige un jeton bearer, valide les PDFs et limite l'upload à 50 Mio. Un plan de requête transmis à l'API doit être accepté, daté, avoir des résultats et correspondre au sujet. Les besoins métier ne sont pas tous validés par un utilisateur ou un expert.
+
+\subsection{Besoins non fonctionnels}
+\begin{enumerate}[label=BNF\arabic*.]
+  \item \textbf{Traçabilité :} passages dotés d'identifiants stables ; citations exactes ; journaux de source et manifestes.
+  \item \textbf{Robustesse :} schémas Pydantic, délais, retries, limites de débit et reprises par checkpoint.
+  \item \textbf{Confidentialité :} secrets masqués et conservés en configuration locale ; la démonstration ne contient que des données fictives.
+  \item \textbf{Reproductibilité :} versions verrouillées, fixtures hors réseau, prompts versionnés et exports structurés.
+  \item \textbf{Maintenabilité :} interfaces de connecteurs et d'embeddings remplaçables, modules séparés.
+  \item \textbf{Portabilité :} démarrage local documenté et conteneurisation préparée ; le runtime Docker reste à vérifier.
+  \item \textbf{Sécurité :} API locale authentifiée. Une exposition publique nécessiterait des mesures supplémentaires non couvertes par le MVP.
+  \item \textbf{Qualité scientifique :} à évaluer sur références annotées et revue académique ; pas encore satisfaite par les seuls tests logiciels.
+\end{enumerate}
+
+\subsection{Acteurs et cas d'utilisation}
+\subsubsection{Acteurs identifiés}
+L'acteur principal est l'étudiant qui fournit le document, examine le plan de requête et consulte les résultats. L'encadrant intervient comme valideur humain des requêtes et comme évaluateur académique ; cette validation externe n'est pas intégrée à l'API en tant que rôle avec compte. Les services PubMed, Europe PMC, OpenAlex, HAL/TEL et NLM MeSH sont des systèmes externes appelés par le logiciel.
+
+\subsubsection{Diagramme global des cas d'utilisation}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,actor/.style={draw,ellipse,minimum width=2.1cm,minimum height=.85cm,align=center},usecase/.style={draw,ellipse,text width=3.1cm,minimum height=1cm,align=center},sys/.style={draw,dashed,rounded corners,minimum width=12cm,minimum height=7.4cm}]
+\node[actor] (student) at (-2.5,1.7) {Étudiant};
+\node[actor] (supervisor) at (-2.5,-1.7) {Encadrant};
+\node[actor] (sources) at (13.1,0) {Bases externes};
+\node[usecase] (upload) at (2.5,2.7) {Importer la thèse candidate};
+\node[usecase] (query) at (6.7,2.7) {Préparer et approuver le plan};
+\node[usecase] (collect) at (9.7,1.15) {Rechercher articles et thèses};
+\node[usecase] (extract) at (6.7,0) {Extraire passages et preuves};
+\node[usecase] (review) at (2.5,-.3) {Examiner sources et synthèse};
+\node[usecase] (gaps) at (6.7,-1.7) {Consulter lacunes possibles et pistes};
+\node[usecase] (export) at (9.7,-2.8) {Télécharger le rapport};
+\node[sys,fit=(upload)(query)(collect)(extract)(review)(gaps)(export),label={[font=\bfseries]above:AutoResearch}] (boundary) {};
+\draw[->] (student)--(upload); \draw[->] (student)--(review); \draw[->] (student)--(export);
+\draw[->] (supervisor)--(query); \draw[->] (supervisor)--(gaps);
+\draw[->] (upload)--(query); \draw[->] (query)--(collect); \draw[->] (sources)--(collect);
+\draw[->] (collect)--(extract); \draw[->] (extract)--(review); \draw[->] (review)--(gaps); \draw[->] (gaps)--(export);
+\end{tikzpicture}
+\caption{Cas d'utilisation global déduit des fonctionnalités présentes dans le workflow et l'API.}
+\label{fig:usecases}
+\end{figure}
+
+\subsubsection{Description textuelle de cas d'utilisation}
+\small
+\begin{longtable}{|p{1.05cm}|p{1.5cm}|p{1.8cm}|p{2.0cm}|p{2.0cm}|p{3.2cm}|p{2.4cm}|}
+\caption{Description synthétique de cas d'utilisation ambigus}\label{tab:usecases}\\
+\hline Cas n\textsuperscript{o} & Acteur(s) & Objectif & Pré-condition(s) & Post-condition(s) & Scénario nominal & Scénario alternatif\\\hline
+\endfirsthead\hline Cas n\textsuperscript{o} & Acteur(s) & Objectif & Pré-condition(s) & Post-condition(s) & Scénario nominal & Scénario alternatif\\\hline\endhead
+CU1 & Étudiant & Soumettre une thèse & PDF textuel, titre, jeton API & Run créé et état queued & Envoi PDF, validation du type/taille, création du run & PDF invalide ou trop volumineux : erreur HTTP\\\hline
+CU2 & Étudiant, encadrant & Approuver la requête & Sujet renseigné et plan préparé & Plan accepté ou rejeté & Vérifier le plan et enregistrer l'approbation & MeSH inconnu exclu ; plan modifié ou refusé\\\hline
+CU3 & Étudiant, bases externes & Produire une analyse documentaire & Collecte possible, modèle et configuration prêts & Résultat et exports produits ou insuffisance signalée & Collecte, extraction, synthèse, vérification, rapport & Erreur de source, absence de preuves ou checkpoint repris\\\hline
+CU4 & Étudiant, encadrant & Examiner les pistes & Résultat disponible & Pistes relues ou rejetées par l'humain & Contrôler citations et sources, commenter la lacune & Aucune proposition si le gap n'est pas vérifié\\\hline
+\end{longtable}
+\normalsize
+Les descriptions CU3--CU4 décrivent les fonctions et la revue humaine attendue. Le dépôt ne contient pas de système d'annotation ou de validation experte intégré.
+
+\clearpage
+\section{Conception du système}
+\subsection{Introduction}
+Les diagrammes de cette section sont des vues de conception reconstruites à partir du code et des rapports, pas des artefacts de modélisation préexistants. Nous marquons les modèles non présents ou seulement partiellement spécifiés afin de ne pas leur attribuer un niveau de validation absent du dépôt.
+
+\subsection{Modélisation dynamique}
+\subsubsection{Diagramme de séquence UML 2}
+Le scénario ci-dessous suit le dépôt de PDF dans l'API, l'appel de workflow et l'interrogation des connecteurs. Il représente le fonctionnement décrit par \fichier{api/app.py} et \fichier{autoresearch/workflow.py}; les échanges réseau précis varient selon les sources.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,actor/.style={draw,rectangle,minimum width=2cm,minimum height=.7cm,align=center},lifeline/.style={dashed,draw},msg/.style={-{Stealth},draw},font=\small]
+\node[actor] (u) at (0,0) {Étudiant}; \node[actor] (api) at (3,0) {API}; \node[actor] (wf) at (6,0) {Workflow}; \node[actor] (src) at (9,0) {Sources}; \node[actor] (llm) at (12,0) {LLM};
+\foreach \x in {0,3,6,9,12}{\draw[lifeline] (\x,-.45)--(\x,-7.6);}
+\draw[msg] (0,-1)--node[above]{PDF, titre, sujet}(3,-1);
+\draw[msg] (3,-1.7)--node[above]{valider et créer run}(6,-1.7);
+\draw[msg] (6,-2.4)--node[above]{recherche}(9,-2.4);
+\draw[msg] (9,-3.1)--node[above]{notices}(6,-3.1);
+\draw[msg] (6,-3.8)--node[above]{chunks et preuves}(12,-3.8);
+\draw[msg] (12,-4.5)--node[above]{sortie structurée}(6,-4.5);
+\draw[msg] (6,-5.2)--node[above]{synthèse et vérification}(6,-5.2);
+\draw[msg] (6,-5.9)--node[above]{résultat, exports}(3,-5.9);
+\draw[msg] (3,-6.6)--node[above]{état/résultat}(0,-6.6);
+\end{tikzpicture}
+\caption{Séquence simplifiée du traitement d'un run candidat.}
+\label{fig:sequence}
+\end{figure}
+
+\subsubsection{Diagramme de collaboration}
+\nonrealise{Partie partielle}{Aucun diagramme de collaboration UML numéroté n'est présent dans les documents du dépôt. Le schéma de séquence précédent expose déjà les principaux participants, mais il ne constitue pas une vue de collaboration distincte avec messages numérotés. Cette vue pourra être ajoutée après validation de la conception par l'encadrant.}
+
+\subsubsection{Diagramme d'états-transitions}
+L'API définit les états \texttt{queued}, \texttt{running}, \texttt{completed} et \texttt{failed}. Le registre de runs est en mémoire, selon le rapport de l'étape 12.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,state/.style={draw,rounded corners,minimum width=2.4cm,minimum height=.9cm,align=center},font=\small]
+\node[state] (queued) at (0,0) {queued}; \node[state] (running) at (4,0) {running};
+\node[state] (done) at (8,1.4) {completed}; \node[state] (failed) at (8,-1.4) {failed};
+\draw[->] (-2,0)--node[above]{soumission}(queued);
+\draw[->] (queued)--node[above]{démarrage}(running);
+\draw[->] (running)--node[above,sloped]{succès}(done);
+\draw[->] (running)--node[below,sloped]{exception}(failed);
+\end{tikzpicture}
+\caption{États d'exécution déclarés par le contrat de l'API.}
+\label{fig:states}
+\end{figure}
+
+\subsubsection{Diagramme d'activité}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=7mm,activity/.style={draw,rounded corners,align=center,text width=5.2cm,minimum height=.75cm},decision/.style={draw,diamond,aspect=2,align=center,inner sep=1pt},font=\small]
+\node[circle,fill=black,minimum size=5pt] (start) {};
+\node[activity,below=of start] (input) {Importer la thèse et résoudre le sujet};
+\node[activity,below=of input] (plan) {Préparer / valider le plan de requête};
+\node[activity,below=of plan] (collect) {Collecter articles et thèses disponibles};
+\node[activity,below=of collect] (extract) {Nettoyer, découper et extraire les preuves};
+\node[activity,below=of extract] (synth) {Synthétiser puis vérifier les citations};
+\node[decision,below=of synth] (enough) {Preuves suffisantes ?};
+\node[activity,below left=of enough] (proposal) {Construire des pistes PICO};
+\node[activity,below right=of enough] (limit) {Signaler l'insuffisance};
+\node[activity,below=18mm of enough] (report) {Exporter le rapport};
+\node[circle,draw,minimum size=7pt,below=of report] (end) {};
+\draw[->] (start)--(input); \draw[->] (input)--(plan); \draw[->] (plan)--(collect); \draw[->] (collect)--(extract); \draw[->] (extract)--(synth); \draw[->] (synth)--(enough);
+\draw[->] (enough)--node[above left]{oui}(proposal); \draw[->] (enough)--node[above right]{non}(limit);
+\draw[->] (proposal)|-(report); \draw[->] (limit)|-(report); \draw[->] (report)--(end);
+\end{tikzpicture}
+\caption{Activités principales du parcours candidat documenté.}
+\label{fig:activity}
+\end{figure}
+
+\subsection{Modélisation statique}
+\subsubsection{Diagramme de classes simplifié}
+Le diagramme présente les contrats de données principaux déclarés dans \fichier{autoresearch/models.py}. Il n'est pas un diagramme UML officiel livré avec le code.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[class/.style={draw,rectangle,minimum width=4.2cm,align=left,font=\small},font=\small]
+\node[class] (article) at (0,0) {\textbf{Article}\\id, title, source\\abstract, DOI/PMID};
+\node[class] (chunk) at (6,0) {\textbf{Chunk}\\chunk\_id, article\_id\\section, text};
+\node[class] (card) at (0,-3) {\textbf{ExtractionCard}\\article\_id\\population, intervention, outcomes};
+\node[class] (evidence) at (6,-3) {\textbf{Evidence}\\chunk\_id, quote};
+\node[class] (gap) at (0,-6) {\textbf{Gap}\\description, status, scores\\negative\_search};
+\node[class] (pico) at (6,-6) {\textbf{Problematique / PICO}\\gap\_id, statement\\P, I, C, O};
+\draw (article)--node[above]{1 *}(chunk); \draw (article)--(card); \draw (chunk)--(evidence);
+\draw (card)--(evidence); \draw (gap)--node[above]{preuves}(evidence); \draw (gap)--(pico);
+\end{tikzpicture}
+\caption{Vue simplifiée des contrats de données. Les associations indiquent des références logiques.}
+\label{fig:classes}
+\end{figure}
+
+\subsubsection{Modèle relationnel}
+Le dépôt configure SQLite/SQLAlchemy et une table de manifeste migrée par Alembic. Les résultats et checkpoints du workflow sont également exportés en JSON dans les répertoires de run. Le schéma relationnel complet des données de recherche et les relations normalisées entre toutes les entités ne sont pas documentés comme un modèle de base de données.
+\nonrealise{Partie partielle}{Nous ne présentons donc pas un modèle relationnel complet qui laisserait croire que les articles, chunks, gaps et propositions sont tous persistés en tables relationnelles. Le diagramme de classes ci-dessus décrit des contrats Pydantic, pas le schéma SQL.}
+
+\subsubsection{Dictionnaire des données}
+\small
+\begin{longtable}{p{2.6cm}p{2.6cm}p{7.5cm}}
+\caption{Dictionnaire synthétique des contrats implémentés}\label{tab:data_dictionary}\\
+\toprule Champ / modèle & Type déclaré & Description\\\midrule
+\endfirsthead\toprule Champ / modèle & Type déclaré & Description\\\midrule\endhead
+Article.id & Texte & Identifiant avec préfixe de source\\
+Article.title & Texte & Titre non vide de la notice\\
+Article.source & Énumération & pubmed, europepmc ou openalex\\
+Article.pmid / doi & Texte nullable & Identifiants externes, si disponibles\\
+Article.abstract & Texte nullable & Résumé retourné par la source, s'il existe\\
+Article.fetched\_at & Date-heure & Date de récupération de la notice\\
+Chunk.chunk\_id & Texte & Identifiant stable du passage\\
+Chunk.article\_id & Texte & Identifiant de la source documentaire\\
+Chunk.section / text & Texte & Section et contenu récupérable\\
+ExtractionCard.population & Texte nullable & Population extraite, avec preuve obligatoire si renseignée\\
+ExtractionCard.intervention & Texte nullable & Intervention extraite et justifiée\\
+ExtractionCard.outcomes & Texte nullable & Résultats/outcomes extraits et justifiés\\
+Evidence.chunk\_id / quote & Texte & Passage source et citation exacte\\
+Gap.status & Énumération & verified ou unverified selon règles de preuve et recherche négative\\
+PICO & 4 champs texte & Population, intervention, comparateur et outcome de la piste\\
+RunManifest & Objet structuré & Modèle, prompts, paramètres, durée et appels fournisseur\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsubsection{Architecture logicielle}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,component/.style={draw,rounded corners,align=center,text width=3.0cm,minimum height=1cm},font=\small]
+\node[component] (ui) at (0,0) {Interface Streamlit};
+\node[component] (api) at (4,0) {API FastAPI};
+\node[component] (orchestrator) at (8,0) {Workflow / agents};
+\node[component] (connectors) at (12,1.3) {Connecteurs documentaires};
+\node[component] (rag) at (12,-1.3) {Index Chroma et embeddings};
+\node[component] (llm) at (8,-2.8) {Fournisseur LLM};
+\node[component] (storage) at (4,-2.8) {Fichiers, cache, SQLite};
+\draw[->] (ui)--(api); \draw[->] (api)--(orchestrator); \draw[->] (orchestrator)--(connectors);
+\draw[->] (orchestrator)--(rag); \draw[->] (orchestrator)--(llm); \draw[->] (orchestrator)--(storage);
+\end{tikzpicture}
+\caption{Architecture logicielle conceptuelle à partir des modules du dépôt.}
+\label{fig:components}
+\end{figure}
+
+\subsubsection{Architecture matérielle et déploiement}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,box/.style={draw,rounded corners,align=center,minimum width=3.4cm,minimum height=.9cm},font=\small]
+\node[box] (client) at (0,0) {Navigateur de l'utilisateur};
+\node[box] (ui) at (5,1) {Service Streamlit\\port local 8501};
+\node[box] (api) at (5,-1) {Service API\\port local 8000};
+\node[box] (data) at (10,-1) {Volumes locaux\\données et cache};
+\node[box] (ext) at (10,1) {Services externes\\PubMed, HAL/TEL, etc.};
+\draw[<->] (client)--(ui); \draw[<->] (ui)--(api); \draw[<->] (api)--(data); \draw[<->] (api)--(ext);
+\end{tikzpicture}
+\caption{Déploiement Compose prévu sur une machine locale ; le build du conteneur reste non vérifié.}
+\label{fig:deployment}
+\end{figure}
+\subsection{Conclusion}
+La conception implémentée se compose de contrats de données, d'un workflow orchestrateur, de connecteurs et d'interfaces. Plusieurs diagrammes de ce chapitre sont reconstruits pour le rapport depuis le code ; le modèle SQL complet et le diagramme de collaboration ne sont pas fournis. Le build Docker demeure à vérifier sur un moteur disponible.
+
+\clearpage
+\section{Réalisation du système}
+\subsection{Introduction}
+Ce chapitre décrit l'environnement technique constaté dans le dépôt et le détail des quatorze étapes. Les comptes de tests sont les instantanés de chaque rapport, et non des runs indépendants à additionner. Le bilan final de l'étape 14 rapporte 82 tests hors réseau. Tous les composants LLM ont été testés avec un mode simulé dans les tests logiciels.
+
+\subsection{Environnement de développement}
+\subsubsection{Environnement matériel}
+\nonrealise{Information à confirmer}{Le dépôt ne fournit pas de fiche matérielle de la machine de développement, ni de configuration GPU, RAM ou processeur. Aucune caractéristique n'est inventée ici. Le modèle Ollama réel n'est pas configuré dans l'environnement actuellement inspecté.}
+
+\subsubsection{Environnement logiciel et choix techniques}
+Le projet déclare Python 3.11 ou supérieur et utilise une configuration verrouillée. Pydantic assure la validation des contrats ; SQLAlchemy et Alembic servent au stockage SQLite et aux migrations ; le client HTTP commun utilise urllib et un transport injectable. Les adaptateurs LLM comprennent MockLLM, Ollama et une interface compatible OpenAI. La configuration courante est toutefois le fournisseur \texttt{mock}. Ces choix apparaissent dans les fichiers du dépôt et dans les rapports des étapes 1, 6 et 7.
+
+ChromaDB est utilisé pour l'index vectoriel persistant ; le baseline d'embedding implémenté est lexical et déterministe, pas un modèle biomédical pré-entraîné. pypdf prépare et réalise l'import PDF natif, sans OCR. FastAPI fournit les routes d'exécution et Streamlit l'interface de consultation. Docker Compose décrit deux services, mais le build et le démarrage conteneurisés restent non vérifiés. Les documentations officielles décrivent FastAPI et Streamlit \cite{fastapi,streamlit}; elles ne constituent pas une évaluation de la présente application.
+
+\subsubsection{Principales interfaces graphiques}
+\textbf{Interface de recherche et d'analyse.} L'application Streamlit propose le dépôt d'une thèse, la saisie du titre et du sujet, le suivi d'une exécution, la consultation des sources, lacunes possibles et propositions, puis le téléchargement de rapports. Un plan de recherche préalablement approuvé peut être transmis.
+
+\textbf{Interface de démonstration hors ligne.} La page peut présenter un rapport synthétique entièrement fictif sans requête réseau. Elle est prévue pour montrer l'affichage et ne constitue pas un exemple médical réel.
+
+\textbf{Interface API.} L'API FastAPI reçoit le PDF et retourne un identifiant de run ; les routes protégées servent le statut, le résultat et les exports. Aucune capture d'écran d'interface n'est versionnée dans le dépôt ; les descriptions reposent sur le code et le rapport de l'étape 12.
+
+\nonrealise{Partie partielle}{Les captures d'écran finales et leur légende ne sont pas présentes dans le dépôt. Nous n'ajoutons pas de maquettes qui pourraient être confondues avec des interfaces effectivement capturées.}
+
+\subsection{Détail des quatorze étapes réalisées}
+\subsubsection{Étape 1 -- Fondations}
+\textbf{Objectif et réalisation.} Créer les contrats et services communs : configuration typée, journalisation masquée, modèles Pydantic, base SQLite/SQLAlchemy, migrations Alembic, cache disque, client HTTP avec timeout, retries et limitation de débit, interface LLM et budget de tokens.\\
+\textbf{Fonctionnement.} Les producteurs LLM retournent du JSON validé par modèle ; une extraction non nulle doit être reliée à une preuve. Les appels simulés permettent de tester les erreurs et caches sans réseau.\\
+\textbf{Tests et résultats.} Le rapport étape 1 annonce 14/14 tests, Ruff et mypy réussis. La couverture n'est pas mesurée.\\
+\textbf{Limites.} Aucun remote Git n'est configuré pour contrôler la CI ; l'appel à un fournisseur LLM réel n'est pas validé.\cite{step1}
+
+\subsubsection{Étape 2 -- Connecteur PubMed}
+\textbf{Objectif et réalisation.} Implémenter ESearch, EFetch, parsing XML vers Article, pagination, validation et CLI. Dix couples de recherches réelles ont été archivés comme fixtures.\\
+\textbf{Fonctionnement.} Une requête produit des identifiants par ESearch, puis récupère des notices avec EFetch. Les champs absents restent nuls. L'usage de PubMed et E-utilities est décrit par le NCBI \cite{pubmed,ncbi}.\\
+\textbf{Tests et résultats.} 21/21 tests, lint et mypy OK dans le rapport historique.\\
+\textbf{Limites.} Les fixtures figent une réponse à une date et ne reflètent pas l'index courant ; le test automatisé n'appelle pas le réseau.\cite{step2}
+
+\subsubsection{Étape 3 -- Connecteurs Europe PMC et OpenAlex}
+\textbf{Objectif et réalisation.} Étendre la recherche à Europe PMC et OpenAlex et partager un contrat commun. Les connecteurs normalisent les notices, reconstruisent le résumé indexé OpenAlex et conservent les liens/licences indiqués par les sources.\\
+\textbf{Fonctionnement.} Tous les connecteurs exposent une recherche et une récupération selon un contrat partagé. Les champs non fournis ne sont pas déduits. Les documents API officiels décrivent respectivement le service REST Europe PMC et les endpoints Works OpenAlex \cite{europepmc,openalex}.\\
+\textbf{Tests et résultats.} 26 tests hors réseau, Ruff et mypy réussis.\\
+\textbf{Limites.} Couverture et complétude des métadonnées varient par fournisseur ; pas de test live à cette étape.\cite{step3}
+
+\subsubsection{Étape 4 -- Nettoyage, dédoublonnage et classement}
+\textbf{Objectif et réalisation.} Filtrer et classer les notices, fusionner les doublons DOI/PMID/titres et fournir un export JSON stable.\\
+\textbf{Fonctionnement.} DOI et PMID priment ; le rapprochement par titre est soumis à des seuils conservateurs. Le score combine vecteur lexical (0,70), couverture de termes dans le titre (0,20) et présence d'un résumé (0,10).\\
+\textbf{Tests et résultats.} 30 tests ; huit notices de référence deviennent les cinq groupes attendus. Les scores et sorties restent déterministes quand l'ordre d'entrée change.\\
+\textbf{Limites.} Le vecteur n'est pas sémantique biomédical ; les seuils de titre nécessitent un corpus plus large.\cite{step4}
+
+\subsubsection{Étape 5 -- Agent de requête}
+\textbf{Objectif et réalisation.} Préparer des mots-clés et MeSH contrôlés, interroger PubMed pour estimer les résultats et demander l'acceptation, la modification ou le rejet du plan.\\
+\textbf{Fonctionnement.} Un candidat MeSH est validé par libellé exact auprès de la NLM ; un terme inconnu est affiché mais exclu. Par exemple, le rapport d'étape archivé le MeSH Heart Failure, D006333, comme terme reconnu, avec réponse NLM capturée \cite{mesh}.\\
+\textbf{Tests et résultats.} 36 tests ; cinq sujets historiques disposent de résultats et fixtures. Les nombres de leurs captures ne sont pas des comptes actuels garantis.\\
+\textbf{Limites.} La génération utile du plan requiert un LLM configuré ; la pertinence des filtres reste à valider avec un encadrant.\cite{step5}
+
+\subsubsection{Étape 6 -- Agent d'extraction}
+\textbf{Objectif et réalisation.} Extraire champs d'étude cardiologiques, population, intervention, résultats et limites en associant une preuve textuelle exacte. Le parseur traite résumés et sections PMC JATS.\\
+\textbf{Fonctionnement.} Chaque champ non nul doit apparaître dans les preuves et chaque citation doit être une sous-chaîne du chunk cité. Le dépôt comprend également un calculateur précision/rappel/F1 et un guide de données annotées.\\
+\textbf{Tests et résultats.} 41 tests ; contrats, parsing et citations testés hors réseau.\\
+\textbf{Limites.} Le jeu humain de 30 documents n'est pas fourni : aucun F1 métier n'est mesuré. Tableaux, figures, suppléments, et structures PDF complexes ne sont pas couverts.\cite{step6}
+
+\subsubsection{Étape 7 -- RAG et index vectoriel}
+\textbf{Objectif et réalisation.} Découper les textes, indexer les passages et les retrouver selon la question. Le système utilise ChromaDB, un cache d'embeddings, un upsert et des filtres de métadonnées.\\
+\textbf{Fonctionnement.} Le chunker produit des segments chevauchants avec identifiants stables. Le baseline actuel utilise des unigrammes et bigrammes hachés.\\
+\textbf{Tests et résultats.} 46 tests ; sur dix questions synthétiques, 10/10 passages attendus sont dans le top 5.\\
+\textbf{Limites.} Ce résultat synthétique ne mesure pas la récupération sur thèses ou articles médicaux réels ; les synonymes et paraphrases peuvent être manqués.\cite{step7,chroma}
+
+\subsubsection{Étape 8 -- Synthèse ancrée}
+\textbf{Objectif et réalisation.} Résumer par thèmes uniquement à partir des passages fournis, avec références et citations verbatim.\\
+\textbf{Fonctionnement.} Le résultat Pydantic doit référencer un chunk présent et une citation qui figure exactement dans ce chunk. Un corpus vide déclenche un signal d'insuffisance plutôt qu'un appel au LLM.\\
+\textbf{Tests et résultats.} 50 tests avec MockLLM ; fausses citations et chunks inconnus rejetés.\\
+\textbf{Limites.} Ni la qualité thématique ni la fidélité sémantique n'ont été évaluées sur un corpus biomédical annoté.\cite{step8}
+
+\subsubsection{Étape 9 -- Vérificateur indépendant}
+\textbf{Objectif et réalisation.} Vérifier présence des citations, identifiants DOI/PMID et cohérence des références. Des adaptateurs Crossref et NCBI EFetch sont disponibles.\\
+\textbf{Fonctionnement.} Le contrôle d'identifiant peut retrouver l'existence d'un enregistrement ; il ne juge pas automatiquement si une paraphrase conserve son sens.\\
+\textbf{Tests et résultats.} 56 tests ; 20/20 sorties volontairement corrompues détectées dans un jeu synthétique, sortie valide de fixture acceptée.\\
+\textbf{Limites.} Pas de mesure sur erreurs réelles ni de garantie sémantique ; les appels externes d'identifiants ne sont pas exécutés par les tests.\cite{step9,crossref}
+
+\subsubsection{Étape 10 -- Agent de détection des lacunes possibles}
+\textbf{Objectif et réalisation.} Extraire limites et pistes futures des études, regrouper des formulations proches et enregistrer une recherche négative.\\
+\textbf{Fonctionnement.} Le statut vérifié exige deux articles distincts avec preuves, une recherche complète et datée, zéro résultat et la liste des bases interrogées. Une absence de résultat ne vaut que pour la recherche documentée.\\
+\textbf{Tests et résultats.} 60 tests ; cas synthétique connu et conditions de preuve sont couverts.\\
+\textbf{Limites.} Le regroupement lexical ne constitue pas une compréhension sémantique ; scores heuristiques et seuils non calibrés par un expert.\cite{step10}
+
+\subsubsection{Étape 11 -- Workflow thèse candidate et propositions}
+\textbf{Objectif et réalisation.} Relier l'import d'un PDF candidat à la recherche HAL/TEL, aux connecteurs bibliographiques, à l'extraction, aux lacunes possibles, aux pistes PICO et aux exports.\\
+\textbf{Fonctionnement.} Le workflow conserve des checkpoints par phase, permet une reprise sous empreinte des paramètres et propose des approbations intermédiaires. L'import HAL/TEL est limité aux hôtes autorisés ; le texte intégral absent est remplacé par le résumé lorsqu'il est disponible. HAL décrit son API de recherche dans la documentation officielle \cite{hal}.\\
+\textbf{Tests et résultats.} 74 tests ; une intégration synthétique couvre le parcours, les exports et les preuves issues d'une thèse antérieure. Un appel HAL réel de schéma a été archivé le 25/11/2026.\\
+\textbf{Limites.} Pas d'essai complet sur thèse candidate réelle ; OCR absent, Toubk@l non automatisé, interruption durant la collecte initiale oblige à relancer cette phase.\cite{step11}
+
+\subsubsection{Étape 12 -- API FastAPI et interface Streamlit}
+\textbf{Objectif et réalisation.} Fournir une API locale protégée et une interface pour déposer un PDF, surveiller le run et consulter les exports.\\
+\textbf{Fonctionnement.} L'API vérifie le jeton, le type et les 50 Mio maximum ; elle publie un identifiant de run avec états queued/running/completed/failed. Streamlit expose la saisie, le suivi, les résultats et téléchargements.\\
+\textbf{Tests et résultats.} 79 tests couvrent l'API, ses rejets et les téléchargements ; aucune étude d'utilisateurs n'a été effectuée.\\
+\textbf{Limites.} État des tâches stocké en mémoire et perdu au redémarrage ; l'avancement n'est pas relié finement aux phases. Une exposition publique demande des protections supplémentaires.\cite{step12,fastapi,streamlit}
+
+\subsubsection{Étape 13 -- Docker et démonstration hors ligne}
+\textbf{Objectif et réalisation.} Préparer des images pour API et interface, leurs volumes et health-check ; afficher une démonstration explicitement fictive hors ligne.\\
+\textbf{Fonctionnement.} Compose déclare services API et UI sur ports locaux. Uvicorn a été ajouté aux dépendances de production après constat de son absence dans le runtime.\\
+\textbf{Tests et résultats.} \texttt{docker compose config --quiet} et un smoke test local de \texttt{/health} sont rapportés comme réussis.\\
+\textbf{Limites.} Build d'image et exécution Docker non vérifiés : moteur Docker indisponible au contrôle.\cite{step13}
+
+\subsubsection{Étape 14 -- Évaluation et documentation}
+\textbf{Objectif et réalisation.} Publier des résultats reproductibles en différenciant tests logiciels, mesures synthétiques et éléments inconnus. Manifeste de durée et de nombre d'appels LLM, rapports et limites sont documentés.\\
+\textbf{Tests et résultats.} 82/82 tests, Ruff/mypy OK, couverture critique combinée 91,49\% (nettoyage 93,67\%, extraction 86,36\%, vérification 91,04\%). Résumé d'évaluation : récupération synthétique 10/10 top-5 ; corruption synthétique 20/20 détectée.\cite{step14,evaluation}
+
+\textbf{Limites.} Pas de corpus humain de 30 documents, pas de revue cardiologique/encadrant, pas de test 5--10 utilisateurs ; qualité LLM, fidélité, citations sémantiques, précision/rappel/F1, latence et coût sont non mesurés. Le fichier de synthèse déclare ces champs indisponibles plutôt que d'inventer des résultats.\cite{evaluation}
+
+\subsection{Essai réel PubMed}
+Le 10 décembre 2026, nous avons exécuté le connecteur avec la requête \texttt{(cardiology[Title/Abstract])} et un maximum de cinq notices. PubMed a annoncé 62\,806 résultats ; cinq notices ont été récupérées. Parmi les titres renvoyés figurent \emph{Artificial Intelligence in Cardiology} (PMID 29880128) et \emph{Tele-cardiology} (PMID 16547558) \cite{johnson2018,molefi2006}. La recherche provient du service PubMed \cite{pubmed,ncbi}.
+
+Cet essai vérifie en conditions réelles la connectivité et le traitement de notices par le connecteur PubMed. Il ne prouve pas que le sujet d'une thèse a été compris, que les notices sont pertinentes pour une question précise, que les autres connecteurs ont fonctionné durant ce run, ni que l'extraction ou les lacunes sont exactes. Le mode LLM reste MockLLM ; aucun PDF de thèse candidate n'a été trouvé dans le dépôt.
+
+\subsection{Synthèse d'avancement par chapitre}
+\begin{longtable}{p{4.3cm}p{2.6cm}p{7.0cm}}
+\caption{Avancement par chapitre et sections principales}\label{tab:progress}\\
+\toprule Chapitre / section & Statut & Commentaire\\\midrule
+\endfirsthead\toprule Chapitre / section & Statut & Commentaire\\\midrule\endhead
+Introduction générale & Réalisé & Sujet, problématique et plan rédigés depuis le périmètre du dépôt.\\
+Chapitre 1 -- cadre & Partiel & Étude de l'existant et solution décrites ; organisme d'accueil et calendrier complet à confirmer.\\
+Chapitre 2 -- besoins & Partiel & Besoins et cas reconstruits depuis le code ; à faire confirmer par utilisateur/encadrant.\\
+Chapitre 3 -- conception dynamique & Partiel & Séquence, activité et états dérivés des implémentations ; collaboration non fournie.\\
+Chapitre 3 -- conception statique & Partiel & Contrats décrits ; schéma SQL complet non documenté.\\
+Chapitre 4 -- réalisation & Réalisé (code) & Étapes 1 à 14 décrites dans les rapports ; résultats métier restent à valider.\\
+Environnement matériel & Non réalisé & Caractéristiques machine non présentes dans le dépôt.\\
+Captures d'interfaces & Non réalisé & Aucun screenshot versionné ; description tirée du code et du rapport.\\
+Évaluation réelle du workflow & À faire & PDF candidat, LLM réel, annotations et revue experte manquent.\\
+Build/runtime Docker & Non vérifié & Compose valide selon rapport ; moteur absent lors du build.\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\section*{Conclusion générale}
+\addcontentsline{toc}{section}{Conclusion générale}
+Nous avons conçu et implémenté AutoResearch, un prototype de revue de littérature qui réunit les connecteurs PubMed, Europe PMC, OpenAlex et HAL/TEL, le nettoyage de notices, l'extraction à preuves, l'indexation de passages, la synthèse, la vérification, la détection de lacunes possibles et la génération de pistes PICO, avec API, interface et exports. Les rapports indiquent 82 tests automatisés réussis et 91,49\% de couverture combinée des modules critiques, mesures qui portent sur le code et des fixtures synthétiques, non sur la qualité médicale. Un appel réel PubMed a renvoyé cinq notices d'une requête générale sur 62\,806 résultats annoncés, validant le connecteur dans ce cas limité. Le projet reste partiel du point de vue de l'évaluation : nous n'avons pas analysé une thèse candidate réelle avec un LLM non simulé, constitué les 30 documents de référence, mesuré précision, rappel et F1, obtenu une revue de l'encadrant ou conduit l'étude utilisateur ; le build et l'exécution Docker sont aussi à vérifier. Les résultats dépendent de la couverture des bases et de l'interprétation des sources, et toute piste devra être relue académiquement. Les travaux futurs prioritaires sont l'exécution complète sur un PDF candidat, l'évaluation annotée et experte, l'étude utilisateur et la validation Docker/CI. AutoResearch demeure un outil d'aide à la recherche académique, sans conseil clinique ni preuve d'originalité.
+
+\clearpage
+\renewcommand{\refname}{Bibliographie et nétographie}
+\addcontentsline{toc}{section}{Bibliographie et nétographie}
+\begin{thebibliography}{99}
+\bibitem{pubmed} National Library of Medicine. « PubMed ». Base de références et résumés de littérature biomédicale. \url{https://pubmed.ncbi.nlm.nih.gov/}, consulté le 10 décembre 2026.
+\bibitem{ncbi} National Center for Biotechnology Information. « The E-utilities In-Depth: Parameters, Syntax and More ». Documentation E-utilities. \url{https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/}, consulté le 10 décembre 2026.
+\bibitem{europepmc} EMBL-EBI. « Europe PMC RESTful Web Service ». Service de recherche programmatique d'articles biomédicaux et documentation d'API. \url{https://dev.europepmc.org/RestfulWebService}, consulté le 10 décembre 2026.
+\bibitem{openalex} OurResearch. « API reference ». API de recherche de travaux, auteurs, sources et autres entités bibliographiques. OpenAlex Help Center. \url{https://help.openalex.org/api/}, consulté le 10 décembre 2026.
+\bibitem{hal} Centre pour la Communication Scientifique Directe. « API de recherche HAL ». Documentation de l'API de recherche des dépôts HAL/TEL. \url{https://api.archives-ouvertes.fr/docs/search}, consulté le 10 décembre 2026.
+\bibitem{mesh} National Library of Medicine. « Medical Subject Headings (MeSH) ». Thésaurus contrôlé pour l'indexation et la recherche biomédicales. \url{https://www.nlm.nih.gov/mesh/index.html}, consulté le 10 décembre 2026.
+\bibitem{crossref} Crossref. « REST API ». Documentation officielle. \url{https://www.crossref.org/documentation/retrieve-metadata/rest-api/}, consulté le 10 décembre 2026.
+\bibitem{fastapi} Sebastián Ramírez. « FastAPI Documentation ». Documentation du framework API Python. \url{https://fastapi.tiangolo.com/}, consulté le 10 décembre 2026.
+\bibitem{streamlit} Snowflake Inc. « Streamlit Documentation ». Documentation du framework d'interfaces de données Python. \url{https://docs.streamlit.io/}, consulté le 10 décembre 2026.
+\bibitem{chroma} Chroma. « Chroma Documentation ». Documentation de stockage de documents, embeddings et recherche vectorielle. \url{https://docs.trychroma.com/}, consulté le 10 décembre 2026.
+\bibitem{johnson2018} Johnson, K. W., Torres Soto, J., Glicksberg, B. S., et al. « Artificial Intelligence in Cardiology », \emph{Journal of the American College of Cardiology}, 2018. PMID 29880128. \url{https://pubmed.ncbi.nlm.nih.gov/29880128/}.
+\bibitem{molefi2006} Molefi, M., Fortuin, J., Wynchank, S. « Tele-cardiology », \emph{Cardiovascular Journal of South Africa}, 2006. PMID 16547558. \url{https://pubmed.ncbi.nlm.nih.gov/16547558/}.
+\bibitem{step1} Projet AutoResearch. « Étape 1 -- Fondations ». Rapport interne, \fichier{docs/STEP\_01\_REPORT.md}.
+\bibitem{step2} Projet AutoResearch. « Étape 2 -- Connecteur PubMed ». Rapport interne, \fichier{docs/STEP\_02\_REPORT.md}.
+\bibitem{step3} Projet AutoResearch. « Étape 3 -- Europe PMC and OpenAlex connectors ». Rapport interne, \fichier{docs/STEP\_03\_REPORT.md}.
+\bibitem{step4} Projet AutoResearch. « Étape 4 -- Nettoyage et classement ». Rapport interne, \fichier{docs/STEP\_04\_REPORT.md}.
+\bibitem{step5} Projet AutoResearch. « Étape 5 -- Agent Requête ». Rapport interne, \fichier{docs/STEP\_05\_REPORT.md}.
+\bibitem{step6} Projet AutoResearch. « Étape 6 -- Agent Extraction ». Rapport interne, \fichier{docs/STEP\_06\_REPORT.md}.
+\bibitem{step7} Projet AutoResearch. « Étape 7 -- Embeddings et récupération ». Rapport interne, \fichier{docs/STEP\_07\_REPORT.md}.
+\bibitem{step8} Projet AutoResearch. « Étape 8 -- Synthèse ancrée ». Rapport interne, \fichier{docs/STEP\_08\_REPORT.md}.
+\bibitem{step9} Projet AutoResearch. « Étape 9 -- Vérificateur ». Rapport interne, \fichier{docs/STEP\_09\_REPORT.md}.
+\bibitem{step10} Projet AutoResearch. « Étape 10 -- Agent Gap ». Rapport interne, \fichier{docs/STEP\_10\_REPORT.md}.
+\bibitem{step11} Projet AutoResearch. « Étape 11 -- Workflow de thèse candidate ». Rapport interne, \fichier{docs/STEP\_11\_REPORT.md}.
+\bibitem{step12} Projet AutoResearch. « Étape 12 -- API FastAPI et interface Streamlit ». Rapport interne, \fichier{docs/STEP\_12\_REPORT.md}.
+\bibitem{step13} Projet AutoResearch. « Étape 13 -- Conteneurisation ». Rapport interne, \fichier{docs/STEP\_13\_REPORT.md}.
+\bibitem{step14} Projet AutoResearch. « Étape 14 -- Évaluation et documentation finale ». Rapport interne, \fichier{docs/STEP\_14\_REPORT.md}.
+\bibitem{evaluation} Projet AutoResearch. « Evaluation results ». Rapport de mesures, \fichier{evaluation/results/summary.json} et \fichier{evaluation/results/README.md}.
+\end{thebibliography}
+
+\appendix
+\clearpage
+\section*{Annexes}
+\addcontentsline{toc}{section}{Annexes}
+\subsection{Arborescence fonctionnelle}
+\begin{notdone}
+\small\ttfamily
+AutoResearch/\\
+|-- autoresearch/      modules métier, connecteurs, agents, RAG, workflow\\
+|-- api/               API FastAPI\\
+|-- ui/                interface Streamlit\\
+|-- prompts/           prompts versionnés\\
+|-- tests/             tests et fixtures hors réseau\\
+|-- evaluation/        référence et résultats d'évaluation\\
+|-- docs/              spécification, décisions et rapports\\
+|-- Dockerfile         image API\\
+|-- docker-compose.yml services API et interface\\
+|-- pyproject.toml     dépendances et configuration\\
+|-- uv.lock            versions résolues
+\end{notdone}
+
+\subsection{Commandes de reproduction}
+Les commandes principales sont reprises du README. Les clés et jetons ne doivent pas être ajoutés au dépôt.
+\begin{verbatim}
+uv sync --extra dev
+uv run pytest
+uv run ruff check .
+uv run mypy .
+
+uv run uvicorn api.main:app --host 127.0.0.1 --port 8000
+uv run streamlit run ui/app.py
+
+uv run python -m autoresearch.search --source pubmed \
+  --query "cardiology[Title/Abstract]" --retmax 5
+
+uv run python -m autoresearch.run --thesis .\data\candidate.pdf \
+  --title "Titre de la thèse" --interactive-approval
+
+docker compose config --quiet
+docker compose up --build
+\end{verbatim}
+
+\subsection{Rapports d'étapes}
+Les rapports numérotés disponibles dans le dépôt sont \fichier{docs/STEP\_01\_REPORT.md} à \fichier{docs/STEP\_14\_REPORT.md}. Les chiffres de tests sont des instantanés historiques ; l'étape 14 est la synthèse logicielle la plus récente consultée. Le bilan est complété par \fichier{evaluation/results/summary.json}, \fichier{evaluation/results/coverage.json}, \fichier{QUESTIONS.md} et \fichier{README.md}.
+
+\subsection{Informations à confirmer avant remise}
+\begin{enumerate}
+  \item Nom/prénom de l'étudiant, nom du tuteur, année universitaire et présence éventuelle du logo EMSI.
+  \item Société d'accueil ou confirmation qu'aucune société n'est associée au PFA.
+  \item Caractéristiques matérielles de la machine réellement utilisée.
+  \item Dates d'exécution des étapes 7 à 14 et remote Git/CI, absents de l'historique local consulté.
+  \item Contenu du template officiel Word et de ses annexes A, B et C : le fichier \fichier{Template-PFA-IADATA.docx} n'a pas été trouvé dans le dépôt, le dossier du projet ou le dossier Desktop indiqué ; les consignes collées par l'utilisateur ont servi de référence de mise en forme.
+  \item Validation académique du diagramme de cas d'utilisation, des modèles UML reconstruits et du jeu de besoins.
+\end{enumerate}
+
+\end{document}

@@ -1250,4 +1250,51 @@ B13.5 Règles de détection de gaps propres au domaine (étape 10)
   champs d'extraction supplémentaires) pour permettre cette extension sans réécrire les
   agents.
 
+B14. Clarification utilisateur — parcours centré sur une thèse candidate
+
+Cette annexe consigne la clarification donnée par l'utilisateur le 25 novembre 2026.
+L'application doit accepter la thèse d'un candidat (fichier ou contenu fourni), chercher
+des thèses antérieures disponibles dans des dépôts consultables, comparer leurs sujets,
+méthodes, populations, résultats et limites, et proposer des lacunes ainsi que des sujets
+de recherche. Les propositions sont des pistes académiques, jamais des recommandations
+cliniques.
+
+Le parcours conserve les sources bibliographiques médicales déjà prévues (PubMed,
+Europe PMC, PMC et OpenAlex) et leur ajoute les dépôts de thèses. Il ne promet pas de
+couvrir toutes les thèses publiées sur Internet : le rapport indique les dépôts interrogés,
+la date, les limites de couverture et les documents non accessibles.
+
+Le dépôt HAL/TEL constitue la première source de recherche automatisée, via son API
+publique et les filtres de type de document « THESE ». Toubk@l reste une source importante
+pour les thèses marocaines. Tant qu'une autorisation d'extraction automatisée n'est pas
+obtenue, l'application accepte un fichier ou une URL de thèse que l'utilisateur a le droit
+de consulter ; aucun parcours en masse ne contourne les conditions du portail.
+
+Le jeu de 30 documents de l'étape 6 est un benchmark ponctuel, distinct des documents
+analysés lors d'une exécution normale. Pour refléter le nouveau parcours, le benchmark
+provisoire comprendra des documents de thèse et des articles ; toute annotation générée
+par le système sera explicitement marquée provisoire et ne sera pas présentée comme une
+validation par un expert humain.
+
                                                                                                                                                                                                                                                   Page 30 of 30
+
+
+B15. Décision humaine - mode démonstration PFA (29/12/2026)
+
+Pour le PFA de l'utilisateur, l'objectif est de démontrer le fonctionnement logiciel
+sur une thèse candidate, pas de publier une évaluation clinique ou une mesure de
+performance généralisable. L'utilisateur ne dispose pas d'un jeu de 30 documents
+annotés manuellement et choisit explicitement de ne pas en constituer un.
+
+En conséquence, le jeu de référence humain de l'étape 6 est retiré des conditions
+obligatoires de remise de cette démonstration PFA. Le jeu `demo_synthetic_30.jsonl`
+peut servir à vérifier le format des fiches et le calculateur de métriques, mais son
+F1 ne mesure pas la qualité du modèle. Le F1 d'extraction réelle reste « non mesuré ».
+La barrière G3 est documentée comme levée par décision de périmètre, et non comme
+réussie par atteinte du seuil.
+
+Cette décision ne change pas les preuves exigées dans les sorties, ne transforme pas
+un candidat en gap vérifié et n'autorise aucune affirmation de validation experte.
+Les gaps et questions PICO produits sans revue experte restent des pistes académiques
+provisoires. Toute évaluation scientifique ultérieure pourra ajouter le jeu humain et
+le seuil convenu avec un encadrant.

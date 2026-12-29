@@ -15,8 +15,8 @@
 - **OK (code)** — les citations sont contrôlées par sous-chaîne exacte dans le chunk cité; tests de citation acceptée et rejetée.
 - **OK** — prompt versionné avec protection contre les instructions présentes dans les documents; test hors réseau sur texte contenant une instruction hostile.
 - **OK (code)** — prise en charge des résumés et parsing PMC JATS en chunks; tests hors réseau.
-- **NON OK** — F1 réel non mesuré : le jeu humain de 30 articles exigé par B12/B13 n'a pas été fourni et aucun jeu annoté n'existe dans le dépôt. Les tests unitaires du calculateur ne constituent pas une évaluation du modèle.
-- **NON OK / en attente** — le seuil de F1 sur les champs clés doit être fixé avec l'encadrant (proposition B5 : 0,70). Aucune validation experte n'a été fournie.
+- **F1 non mesuré (dispense B15)** — aucun jeu humain n'est fourni pour ce PFA; la décision de périmètre est documentée ci-dessous. Aucun résultat synthétique n'est présenté comme performance du modèle.
+- **Sans objet pour le PFA démonstratif** — aucun seuil F1 n'est déclaré puisque le benchmark humain est dispensé. Un seuil sera nécessaire pour une évaluation scientifique ultérieure.
 
 ## Tests
 
@@ -31,18 +31,51 @@
 - Voir D-020 dans `docs/DECISIONS.md` : champs cardiologiques ajoutés à `ExtractionCard`; les preuves sont validées par citation exacte; les scores exigent un jeu annoté vérifié.
 - Les valeurs sont comparées après normalisation Unicode, casse et espaces; les champs liste sont comparés comme ensembles d'éléments exacts. Les résultats de cette métrique doivent être interprétés avec l'encadrant.
 
-## Questions ouvertes
+## Évaluation scientifique ultérieure (hors périmètre PFA retenu)
 
-- Fournir 30 articles annotés humainement depuis une revue systématique ou méta-analyse récente sur l'insuffisance cardiaque, au format JSONL défini dans `evaluation/reference/README.md`.
-- Confirmer avec l'encadrant le seuil minimal F1 proposé de 0,70 sur les champs clés.
-- Questions consignées dans `QUESTIONS.md`.
+- Pour mesurer le F1 réel plus tard, fournir un jeu humain au format JSONL décrit dans `evaluation/reference/README.md`.
+- Le seuil de F1 devra alors être convenu avec l'encadrant.
+- Ces deux points ne bloquent pas la démonstration PFA selon B15.
 
 ## Risques constatés
 
 - Sans données de référence, ni la performance d'extraction ni la barrière G3 ne peuvent être déclarées satisfaisantes. Aucune annotation ni score n'a été inventé.
-- Le parsing PMC couvre les sections JATS `<sec>` et leurs paragraphes directs; tableaux, figures, suppléments et mises en page PMC atypiques ne sont pas encore traités.
+- Le parsing PMC couvre les sections JATS `<sec>` et leurs paragraphes; tableaux, figures, suppléments et mises en page PMC atypiques ne sont pas encore traités.
 - L'appel LLM réel n'a pas été évalué; les tests utilisent `MockLLM` et des fixtures.
 
 ## Prochaine étape proposée
 
-Rester à l'étape 6 jusqu'à réception des annotations et accord expert sur le seuil. Ensuite, produire les métriques versionnées et réévaluer G3. Étape 7 non commencée, en attente de validation humaine.
+La poursuite vers l'étape 7 est autorisée par la décision de périmètre B15. L'étape 7 est désormais réalisée; voir `docs/STEP_07_REPORT.md`.
+
+## Revalidation technique du 29/12/2026
+
+- `uv --cache-dir .cache/uv-codex run pytest` : **98 passed**.
+- `uv --cache-dir .cache/uv-codex run ruff check .` : **OK**.
+- `uv --cache-dir .cache/uv-codex run mypy .` : **OK**, aucun problème dans 74 fichiers source.
+- Cette revalidation a corrigé un nom de variable réutilisé avec un type incompatible dans l'interface et deux appels de scripts de reprise qui ne correspondaient plus à la signature du calcul de hash. Elle ne modifie pas les résultats scientifiques.
+- **G3 levée par dispense de périmètre selon B15**, pas par réussite du seuil; le F1 réel reste non mesuré.
+
+## Arrêt de l'étape
+
+Le rapport initial demandait d'attendre le jeu humain. La décision ultérieure B15 dispense ce PFA de ce jeu; G3 est levée par décision, sans revendication de performance.
+
+## Démonstration synthétique du calcul des métriques
+
+À la demande de l'utilisateur, ajout de 30 fiches entièrement fictives dans `evaluation/reference/demo_synthetic_30.jsonl` et de prédictions synthétiques correspondantes dans `evaluation/predictions/demo_synthetic_30.jsonl`, avec quatre erreurs contrôlées. La commande du calculateur s'exécute et écrit `evaluation/results/demo_synthetic_metrics.json` (F1 micro synthétique : 0,9766). Ce résultat vérifie uniquement le format et le calcul ; il ne mesure pas l'extraction du modèle et ne change pas le statut de G3.
+
+## Décision humaine de poursuite
+
+Le 29/12/2026, l'utilisateur a demandé de poursuivre les autres étapes. La poursuite est autorisée avec G3 levée par dispense; cette décision ne valide ni les annotations ni la qualité d'extraction.
+
+
+## Décision de périmètre PFA (29/12/2026)
+
+Décision explicite de l'utilisateur : ne pas constituer le jeu de 30 annotations humaines,
+car le livrable est une démonstration logicielle de PFA. Cette décision utilise la branche
+? décision humaine documentée ? de G3. **G3 est levée par dispense de périmètre, pas par
+réussite de performance.** Le F1 réel reste non mesuré. Les métriques synthétiques
+n'appuient aucune conclusion sur la qualité du modèle. La vérification des preuves et le
+statut `unverified` des gaps restent inchangés.
+
+Les sections antérieures qui demandaient d'attendre le jeu humain décrivent l'ancien
+périmètre et sont remplacées par cette décision datée.

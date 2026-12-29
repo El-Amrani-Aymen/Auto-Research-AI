@@ -1,0 +1,75 @@
+services:
+  api:
+    build: .
+    command:
+      - uv
+      - run
+      - --no-sync
+      - uvicorn
+      - api.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      API_TOKEN: ${API_TOKEN:-local-demo-token-change-before-sharing}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_MODEL: ${LLM_MODEL:-mock}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-180}
+      LLM_CONTEXT_TOKENS: ${LLM_CONTEXT_TOKENS:-16384}
+      LLM_MAX_TOKENS_PER_RUN: ${LLM_MAX_TOKENS_PER_RUN:-200000}
+      ANALYSIS_ARTICLES_PER_SOURCE: ${ANALYSIS_ARTICLES_PER_SOURCE:-8}
+      ANALYSIS_MAX_EXTRACTED_ARTICLES: ${ANALYSIS_MAX_EXTRACTED_ARTICLES:-12}
+      ANALYSIS_PRIOR_THESES_LIMIT: ${ANALYSIS_PRIOR_THESES_LIMIT:-2}
+      ANALYSIS_DOWNLOAD_PRIOR_FULL_TEXT: ${ANALYSIS_DOWNLOAD_PRIOR_FULL_TEXT:-false}
+      NCBI_API_KEY: ${NCBI_API_KEY:-}
+      NCBI_EMAIL: ${NCBI_EMAIL:-}
+      NCBI_TOOL: ${NCBI_TOOL:-AutoResearch}
+      OPENALEX_EMAIL: ${OPENALEX_EMAIL:-}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+      CACHE_DIR: /app/.cache
+      DATABASE_URL: sqlite:////app/data/autoresearch.db
+      MAX_ARTICLES: ${MAX_ARTICLES:-100}
+      USER_AGENT: AutoResearch/0.1 (local academic literature review assistant)
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - autoresearch-data:/app/data
+      - autoresearch-cache:/app/.cache
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  ui:
+    build: .
+    command:
+      - uv
+      - run
+      - --no-sync
+      - streamlit
+      - run
+      - ui/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    environment:
+      AUTORESEARCH_API_URL: http://api:8000
+      API_TOKEN: ${API_TOKEN:-local-demo-token-change-before-sharing}
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  autoresearch-data:
+  autoresearch-cache:

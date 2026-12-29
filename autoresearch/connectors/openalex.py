@@ -33,7 +33,7 @@ class OpenAlexConnector:
             raise ValueError("retmax must be 1..100 and retstart non-negative")
         offset = retstart % retmax
         params: dict[str, str | int] = {
-            "search": query,
+            "search.title_abstract_keywords": query,
             "per-page": min(retmax + offset, 100),
             "page": retstart // retmax + 1,
         }

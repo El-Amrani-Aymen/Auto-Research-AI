@@ -1,0 +1,12 @@
+.env
+.git
+.venv
+.cache
+.mypy_cache
+.pytest_cache
+.ruff_cache
+**/__pycache__
+*.py[cod]
+data/runs
+data/api-runs
+autoresearch-pfa.egg-info

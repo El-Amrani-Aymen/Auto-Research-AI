@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlencode
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from autoresearch.connectors.pubmed import PubMedConnector
 from autoresearch.http.client import HttpClient, HttpRequestError
@@ -17,7 +18,7 @@ from autoresearch.llm.client import LLMClient
 from autoresearch.models import PICO, ContractModel
 
 MESH_LOOKUP_URL = "https://id.nlm.nih.gov/mesh/lookup/descriptor"
-QUERY_PROMPT_VERSION = "query-planner-v1"
+QUERY_PROMPT_VERSION = "query-planner-v2"
 PROMPT_PATH = Path(__file__).parents[1] / "prompts" / "query_planner" / "v1.md"
 
 
@@ -27,6 +28,19 @@ class QueryDraft(ContractModel):
     keywords: list[str] = Field(min_length=3, max_length=12)
     mesh_candidates: list[str] = Field(default_factory=list, max_length=10)
     pico: PICO
+
+    @model_validator(mode="after")
+    def keep_pico_values_concise(self) -> QueryDraft:
+        values: dict[str, str | None] = {}
+        for field_name in ("p", "i", "c", "o"):
+            value = getattr(self.pico, field_name)
+            if value:
+                phrase = re.split(r"[;,\n]", value, maxsplit=1)[0].strip()
+                values[field_name] = phrase[:180] or None
+            else:
+                values[field_name] = None
+        self.pico = PICO(**values)
+        return self
 
 
 class VerifiedMeshTerm(ContractModel):
@@ -119,21 +133,26 @@ class QueryPlanner:
         return self.llm.generate_json(
             prompt,
             QueryDraft,
-            params={"temperature": 0.0},
+            params={"temperature": 0.0, "max_output_tokens": 2048},
         )
 
     def finalize(self, topic: str, draft: QueryDraft) -> QueryPlan:
         verified: list[VerifiedMeshTerm] = []
         unverified: list[str] = []
         seen: set[str] = set()
-        for candidate in draft.mesh_candidates:
+        mesh_candidates = [*_topic_mesh_candidates(topic), *draft.mesh_candidates]
+        for candidate in mesh_candidates:
             descriptor = self.mesh.verify(candidate)
             if descriptor is None:
                 unverified.append(candidate)
             elif descriptor.mesh_id not in seen:
                 verified.append(descriptor)
                 seen.add(descriptor.mesh_id)
-        query = build_pubmed_query(draft.keywords, verified)
+        query = build_pubmed_query(
+            draft.keywords,
+            verified,
+            required_concepts=_topic_search_concepts(topic),
+        )
         result = self.pubmed.search(query, retmax=1)
         return QueryPlan(
             topic=topic.strip(),
@@ -147,7 +166,11 @@ class QueryPlanner:
 
 
 def build_pubmed_query(
-    keywords: list[str], mesh_terms: list[VerifiedMeshTerm], *, year_from: int = 2015
+    keywords: list[str],
+    mesh_terms: list[VerifiedMeshTerm],
+    *,
+    year_from: int = 2015,
+    required_concepts: list[str] | None = None,
 ) -> str:
     if not keywords:
         raise ValueError("at least one keyword is required")
@@ -158,9 +181,21 @@ def build_pubmed_query(
     mesh_terms_query = [f"{_quote_term(item.label)}[MeSH Terms]" for item in mesh_terms]
     if mesh_terms_query:
         mesh_group = "(" + " OR ".join(mesh_terms_query) + ")"
-        concepts = f"{mesh_group} AND {keyword_group}"
+        secondary_group = f"{mesh_group} AND {keyword_group}"
     else:
-        concepts = keyword_group
+        secondary_group = keyword_group
+    if required_concepts:
+        required_group = (
+            "("
+            + " OR ".join(
+                f"{_quote_term(item)}[Title/Abstract]"
+                for item in _unique_strings(required_concepts)
+            )
+            + ")"
+        )
+        concepts = f"{required_group} AND ({secondary_group})"
+    else:
+        concepts = secondary_group
     language_filter = "(english[Language] OR french[Language])"
     date_filter = f'("{year_from}"[Date - Publication] : "3000"[Date - Publication])'
     preferred_types = (
@@ -170,6 +205,39 @@ def build_pubmed_query(
         '"cohort studies"[Title/Abstract] OR "guideline"[Publication Type]'
     )
     return f"({concepts}) AND {date_filter} AND {language_filter} AND ({preferred_types})"
+
+
+def _topic_mesh_candidates(topic: str) -> list[str]:
+    normalized = _normalize_topic(topic)
+    if "insuffisance cardiaque droite" in normalized or any(
+        phrase in normalized for phrase in ("right heart failure", "right-sided heart failure")
+    ):
+        return ["Heart Failure", "Ventricular Dysfunction, Right"]
+    if "heart failure" in normalized or "insuffisance cardiaque" in normalized:
+        return ["Heart Failure"]
+    return []
+
+
+def _topic_search_concepts(topic: str) -> list[str]:
+    normalized = _normalize_topic(topic)
+    if "insuffisance cardiaque droite" in normalized or any(
+        phrase in normalized for phrase in ("right heart failure", "right-sided heart failure")
+    ):
+        return [
+            "right heart failure",
+            "right-sided heart failure",
+            "right ventricular failure",
+            "insuffisance cardiaque droite",
+        ]
+    if "heart failure" in normalized or "insuffisance cardiaque" in normalized:
+        return ["heart failure", "cardiac failure", "insuffisance cardiaque"]
+    return []
+
+
+def _normalize_topic(value: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", value.casefold().replace("�", " "))
+    plain = "".join(character for character in decomposed if not unicodedata.combining(character))
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", plain).split())
 
 
 def accept_plan(plan: QueryPlan) -> QueryPlan:

@@ -16,9 +16,14 @@ from autoresearch.budget import BudgetExceeded, TokenBudget
 from autoresearch.cache.disk import DiskCache
 from autoresearch.http.client import HttpClient, HttpResponse, RateLimiter, Transport
 from autoresearch.http.factory import create_http_client
-from autoresearch.llm.client import InvalidLLMOutput, LLMClient
+from autoresearch.llm.client import InvalidLLMOutput, LLMClient, estimate_input_tokens
 from autoresearch.llm.factory import create_llm_client
-from autoresearch.llm.providers import MockLLM, OllamaProvider, OpenAICompatibleProvider
+from autoresearch.llm.providers import (
+    MockLLM,
+    OllamaProvider,
+    OpenAICompatibleProvider,
+    ProviderResponse,
+)
 from autoresearch.logging_config import JsonFormatter
 from autoresearch.models import (
     Article,
@@ -55,6 +60,26 @@ class FakeTransport:
         return self.responses.pop(0)
 
 
+class UsageProvider:
+    cache_identity = "test-provider-usage"
+
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def complete(self, prompt: str, *, model: str, params: dict[str, object]) -> ProviderResponse:
+        del prompt, model, params
+        self.calls += 1
+        return ProviderResponse('{"answer":"supported"}', input_tokens=17, output_tokens=5)
+
+
+class FailingProvider:
+    cache_identity = "test-provider-failure"
+
+    def complete(self, prompt: str, *, model: str, params: dict[str, object]) -> ProviderResponse:
+        del prompt, model, params
+        raise RuntimeError("provider unavailable")
+
+
 def make_http_client(tmp_path: Path, transport: Transport, sleeps: list[float]) -> HttpClient:
     return HttpClient(
         user_agent="AutoResearch-test/0.1",
@@ -68,16 +93,20 @@ def make_http_client(tmp_path: Path, transport: Transport, sleeps: list[float]) 
 
 
 def test_settings_parse_defaults_and_reject_invalid_limits() -> None:
-    settings = Settings.model_validate({"llm_api_key": "", "max_articles": 30})
+    settings = Settings(_env_file=None, llm_api_key="", max_articles=30)  # type: ignore[call-arg, arg-type]
     assert settings.llm_provider == "mock"
     assert settings.llm_api_key is None
     assert settings.max_articles == 30
     with pytest.raises(ValidationError):
-        Settings.model_validate({"max_articles": 0})
+        Settings(_env_file=None, max_articles=0)  # type: ignore[call-arg]
 
 
 def test_settings_construct_configured_clients_without_secrets(tmp_path: Path) -> None:
-    settings = Settings.model_validate({"cache_dir": tmp_path, "contact_email": "team@example.org"})
+    settings = Settings(
+        _env_file=None,
+        cache_dir=tmp_path,
+        contact_email="team@example.org",
+    )  # type: ignore[call-arg]
     http = create_http_client(settings)
     llm = create_llm_client(settings)
     assert http.user_agent == settings.user_agent
@@ -151,6 +180,7 @@ def test_mock_llm_returns_valid_json_and_cache_avoids_second_call(tmp_path: Path
     second = client.generate_json("Summarize this", ResultModel)
     assert first.answer == second.answer == "supported"
     assert provider.calls == 1
+    assert client.provider_call_count == 1
 
 
 def test_llm_repairs_invalid_json_at_most_twice(tmp_path: Path) -> None:
@@ -164,6 +194,7 @@ def test_llm_repairs_invalid_json_at_most_twice(tmp_path: Path) -> None:
     )
     assert client.generate_json("Summarize", ResultModel).answer == "fixed"
     assert provider.calls == 3
+    assert client.provider_call_count == 3
     failing = LLMClient(
         MockLLM(["bad", "bad", "bad"]),
         model="mock-v1",
@@ -187,6 +218,51 @@ def test_token_budget_rejects_call_before_provider_invocation(tmp_path: Path) ->
     with pytest.raises(BudgetExceeded):
         client.generate_json("abcdefgh", ResultModel)
     assert provider.calls == 0
+
+
+def test_prompt_token_estimate_is_not_one_token_per_utf8_byte() -> None:
+    assert estimate_input_tokens("a" * 1_000) == 500
+    assert estimate_input_tokens("é" * 1_000) == 1_000
+
+
+def test_llm_budget_reconciles_reservation_with_provider_usage(tmp_path: Path) -> None:
+    budget = TokenBudget(1_000)
+    provider = UsageProvider()
+    client = LLMClient(
+        provider,
+        model="usage-v1",
+        cache=DiskCache(tmp_path, "llm-usage"),
+        budget=budget,
+        max_retries=0,
+        default_output_tokens=200,
+    )
+
+    for index in range(10):
+        result = client.generate_json(f"Summarize this passage {index}", ResultModel)
+
+    assert result.answer == "supported"
+    assert provider.calls == 10
+    assert budget.reported_tokens == 220
+    assert budget.reserved_tokens == 220
+    assert budget.remaining_tokens == 780
+
+
+def test_failed_provider_call_releases_its_token_reservation(tmp_path: Path) -> None:
+    budget = TokenBudget(1_000)
+    client = LLMClient(
+        FailingProvider(),
+        model="failure-v1",
+        cache=DiskCache(tmp_path, "llm-failure"),
+        budget=budget,
+        max_retries=0,
+        default_output_tokens=200,
+    )
+
+    with pytest.raises(RuntimeError, match="provider unavailable"):
+        client.generate_json("Summarize this", ResultModel)
+
+    assert budget.reserved_tokens == 0
+    assert budget.remaining_tokens == 1_000
 
 
 def test_openai_compatible_adapter_uses_chat_completions_contract(tmp_path: Path) -> None:
@@ -253,7 +329,7 @@ def test_ollama_adapter_uses_native_chat_contract(tmp_path: Path) -> None:
     }
     response = provider.complete(
         "Return JSON",
-        model="local-model",
+        model="qwen3:4b",
         params={"max_output_tokens": 16, "json_schema": schema},
     )
     method, url, headers, body, _ = transport.requests[0]
@@ -262,6 +338,7 @@ def test_ollama_adapter_uses_native_chat_contract(tmp_path: Path) -> None:
     assert url == "http://localhost:11434/api/chat"
     assert headers["User-Agent"] == "AutoResearch-test/0.1"
     assert payload["stream"] is False
+    assert payload["think"] is False
     assert payload["options"]["num_predict"] == 16
     assert payload["format"] == schema
     assert response.content == "{}"

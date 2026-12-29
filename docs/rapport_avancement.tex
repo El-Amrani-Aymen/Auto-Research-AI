@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+
+% Compilation conseillee : lualatex docs/rapport_avancement.tex
+\usepackage[a4paper,margin=2.35cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{lastpage}
+
+\definecolor{navy}{HTML}{14243A}
+\definecolor{blue}{HTML}{2563EB}
+\definecolor{cyan}{HTML}{06B6D4}
+\definecolor{mint}{HTML}{10B981}
+\definecolor{gold}{HTML}{F59E0B}
+\definecolor{pale}{HTML}{F1F5F9}
+\definecolor{ink}{HTML}{263445}
+\definecolor{muted}{HTML}{64748B}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={Rapport d'avancement — AutoResearch},pdfauthor={Projet AutoResearch}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue}}{\thesubsection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{muted}AutoResearch}
+\rhead{\small\color{muted}Rapport d'avancement}
+\cfoot{\small\color{muted}\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cyan}\leaders\hrule height \headrulewidth\hfill}}
+
+\newtcolorbox{infobox}[1][]{colback=pale,colframe=blue!45,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,#1}
+\newtcolorbox{warningbox}[1][]{colback=gold!8,colframe=gold!75!black,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,#1}
+\newtcolorbox{successbox}[1][]{colback=mint!7,colframe=mint!65!black,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,#1}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-8.0cm]current page.north east);
+  \fill[blue] ([xshift=12.8cm]current page.north west) rectangle ([yshift=-8.0cm]current page.north east);
+  \fill[cyan,opacity=.8] ([xshift=15.4cm,yshift=-8.0cm]current page.north west) -- ([xshift=\paperwidth,yshift=-5.7cm]current page.north west) -- ([xshift=\paperwidth,yshift=-8.0cm]current page.north west) -- cycle;
+\end{tikzpicture}
+\vspace*{1.1cm}
+{\color{white}\Large PROJET DE FIN D'ÉTUDES\par}
+\vspace{1.0cm}
+{\color{white}\Huge\bfseries AutoResearch\par}
+\vspace{.35cm}
+{\color{white}\LARGE Revue de littérature médicale et\par propositions de pistes de recherche\par}
+\vspace{2.8cm}
+\begin{tcolorbox}[colback=white,colframe=white,arc=2mm,boxrule=0pt,width=.92\textwidth]
+{\Large\bfseries Rapport d'avancement technique}\par
+Synthèse des étapes réalisées, du flux du système et de la phase actuelle de validation.
+\end{tcolorbox}
+\vfill
+\textbf{État du projet :} MVP logiciel implémenté ; premiers essais réels des connecteurs en cours.\\
+\textbf{Date :} 10 décembre 2026\\
+\textbf{Périmètre :} recherche académique en cardiologie, sans fonction de conseil clinique.
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Résumé exécutif}
+AutoResearch est un prototype destiné à aider un étudiant à partir d'une thèse candidate, rechercher des travaux antérieurs, organiser les preuves documentaires, repérer des lacunes possibles et formuler des questions de recherche. Le MVP comprend des connecteurs à PubMed, Europe PMC, OpenAlex et HAL/TEL, un pipeline d'extraction et de synthèse avec citations, une API et une interface web.
+
+Les étapes de développement logiciel 1 à 14 sont documentées dans le dépôt. Les tests automatisés hors réseau passent (82 tests au dernier rapport), avec 91,49\% de couverture combinée sur les modules critiques mesurés. Un appel réel à PubMed a également été exécuté le 10 décembre 2026 : la requête \texttt{(cardiology[Title/Abstract])} a renvoyé un total annoncé de 62\,806 notices et cinq notices ont été récupérées pour cet essai.
+
+\begin{warningbox}
+\textbf{Interprétation importante.} Le test réel confirme le fonctionnement du connecteur PubMed sur une requête générale. Il ne constitue pas encore une analyse d'une thèse candidate, ni une validation de la qualité médicale des extractions ou des lacunes. Le mode LLM du projet est actuellement configuré sur \texttt{mock}.
+\end{warningbox}
+
+\section{Objectif et limites du produit}
+\subsection{Objectif fonctionnel}
+À partir d'un sujet ou d'un document candidat, le système doit aider à :
+\begin{itemize}
+  \item rechercher des articles médicaux et des thèses antérieures dans les sources accessibles ;
+  \item extraire des informations structurées avec une citation et un identifiant de passage ;
+  \item produire une synthèse traçable et repérer des lacunes possibles ;
+  \item proposer, lorsque les preuves le permettent, des questions de recherche structurées de type PICO ;
+  \item exporter les résultats pour revue académique.
+\end{itemize}
+
+\subsection{Limites à garder visibles}
+La couverture des dépôts n'est pas exhaustive. HAL/TEL ne représente pas toutes les thèses accessibles en ligne ; l'automatisation de Toubk@l n'est pas activée. Les PDF scannés sans couche texte ne sont pas traités par OCR. La qualité d'une référence retrouvée ne garantit pas l'exactitude de son interprétation. Les sorties sont des pistes académiques et ne constituent ni un avis clinique ni une preuve d'originalité définitive.
+
+\section{Étapes réalisées}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.05cm} p{3.2cm} X}
+\toprule
+Étape & Composant & Réalisation principale \\
+\midrule
+1 & Fondations & Structure du projet, configuration typée, stockage et contrats de données. \\
+2 & PubMed & Recherche et récupération de notices via le connecteur NCBI. \\
+3 & Europe PMC / OpenAlex & Connecteurs bibliographiques supplémentaires. \\
+4 & Préparation des résultats & Nettoyage, dédoublonnage, filtrage et classement. \\
+5 & Agent de requête & Plan de recherche, termes MeSH vérifiés et mécanisme d'approbation humaine. \\
+6 & Extraction & Extraction structurée et passages cités ; base de référence et évaluation préparées. \\
+7 & RAG & Découpage en passages, indexation vectorielle et récupération de preuves. \\
+8 & Synthèse & Synthèse ancrée dans les éléments retrouvés. \\
+9 & Vérification & Contrôle indépendant des affirmations et de leurs citations. \\
+10 & Détection de lacunes & Analyse prudente des limites et recherches négatives complémentaires. \\
+11 & Parcours thèse candidate & Import, recherche HAL/TEL, propositions PICO, checkpoints et exports. \\
+12 & API et interface & API FastAPI et interface utilisateur Streamlit. \\
+13 & Conteneurisation & Docker et Compose préparés ; build/runtime non vérifiés faute de moteur disponible lors du contrôle. \\
+14 & Évaluation et documentation & Rapports, métriques logicielles et limites consignés. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Contrôles logiciels rapportés}
+\begin{itemize}
+  \item 82 tests automatisés hors réseau passés au dernier rapport d'étape.
+  \item Ruff et mypy sans erreur signalée dans les fichiers contrôlés.
+  \item Couverture combinée de 91,49\% pour les modules critiques mesurés (nettoyage, extraction et vérification).
+  \item Les tests emploient des fixtures et un LLM simulé ; ils vérifient les contrats du logiciel, pas la validité clinique.
+\end{itemize}
+
+\section{Flux de traitement du système}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=7mm and 9mm,
+  box/.style={draw=blue!65,fill=blue!5,rounded corners=2mm,align=center,text width=3.25cm,minimum height=1.0cm,font=\small},
+  wide/.style={draw=mint!65!black,fill=mint!7,rounded corners=2mm,align=center,text width=4.4cm,minimum height=1.0cm,font=\small},
+  arr/.style={-{Stealth[length=2.3mm]},thick,draw=muted}
+]
+\node[box] (input) {Thèse candidate (PDF)\\ou sujet saisi};
+\node[box,right=of input] (plan) {Extraction du sujet\\et plan de recherche};
+\node[box,right=of plan] (approval) {Vérification et\\approbation humaine};
+\node[wide,below=of approval] (sources) {Recherche documentaire réelle\\HAL/TEL, PubMed, Europe PMC, OpenAlex};
+\node[box,left=of sources] (clean) {Nettoyage,\\déduplication, classement};
+\node[box,left=of clean] (extract) {Extraction structurée\\et citations exactes};
+\node[wide,below=of extract] (rag) {Indexation et récupération des passages pertinents};
+\node[box,right=of rag] (synth) {Synthèse\\ancrée dans les preuves};
+\node[box,right=of synth] (gap) {Lacunes possibles\\et questions PICO};
+\node[wide,below=of gap] (verify) {Vérification des citations, rapport et exports};
+\draw[arr] (input)--(plan); \draw[arr] (plan)--(approval); \draw[arr] (approval)--(sources);
+\draw[arr] (sources)--(clean); \draw[arr] (clean)--(extract); \draw[arr] (extract)--(rag);
+\draw[arr] (rag)--(synth); \draw[arr] (synth)--(gap); \draw[arr] (gap)--(verify);
+\end{tikzpicture}
+\end{center}
+
+Chaque affirmation produite doit être reliée à une preuve identifiable. Quand les preuves ne suffisent pas, le système doit le signaler plutôt que présenter une lacune ou une proposition comme établie.
+
+\section{Essai réel effectué}
+Le connecteur PubMed a été lancé avec une requête générale sur la cardiologie :
+\begin{infobox}
+\textbf{Requête :} \texttt{(cardiology[Title/Abstract])}\\
+\textbf{Résultats annoncés par PubMed :} 62\,806\\
+\textbf{Notices récupérées pour l'essai :} 5\\
+\textbf{Exemples retournés :} \emph{Artificial Intelligence in Cardiology} (PMID 29880128) et \emph{Tele-cardiology} (PMID 16547558).\\
+\textbf{Nature du test :} appel réel au service PubMed, et non fixture locale.
+\end{infobox}
+
+Les notices et résumés renvoyés proviennent de PubMed. Ce test démontre que le connecteur peut obtenir des données documentaires réelles. Il ne mesure pas la précision de l'extraction, la pertinence d'une lacune ou la couverture de la littérature pour un sujet de thèse particulier.
+
+\section{Évaluation : ce qui est mesuré et ce qui ne l'est pas}
+Le rapport d'évaluation du dépôt indique un benchmark de récupération de dix questions synthétiques, avec le passage attendu dans le top 5 pour les dix questions. Les tests du vérificateur détectent 20 sorties volontairement corrompues sur 20 jeux synthétiques, et ne rejettent pas l'unique sortie valide testée. Ces chiffres décrivent uniquement les fixtures employées.
+
+\begin{tabularx}{\textwidth}{p{5.0cm} X}
+\toprule
+\textbf{Mesure ou validation} & \textbf{État actuel} \\
+\midrule
+Tests logiciels automatisés & Réalisés : 82/82 au dernier rapport. \\
+Connexion réelle PubMed & Vérifiée sur une requête générale le 10/12/2026. \\
+Recherche sur PDF candidat & Pas encore exécutée : aucun PDF de thèse candidate n'est présent dans le dépôt. \\
+Exécution du workflow avec un LLM réel & Pas encore réalisée : configuration courante \texttt{LLM\_PROVIDER=mock}. \\
+Précision/rappel/F1 sur annotations humaines & Non mesurés ; le jeu annoté prévu n'est pas constitué. \\
+Revue des lacunes par encadrant ou expert & À réaliser. \\
+Étude avec 5 à 10 utilisateurs & À réaliser. \\
+Build et exécution Docker & Non vérifiés ; le moteur Docker était indisponible lors du contrôle. \\
+\bottomrule
+\end{tabularx}
+
+\section{Prochaine étape : essai centré sur une thèse}
+Pour tester le besoin complet et pas seulement un connecteur isolé, les prochaines actions sont :
+\begin{enumerate}[leftmargin=1.7em]
+  \item fournir un PDF de thèse candidate avec texte sélectionnable, ainsi que son titre et son sujet ;
+  \item configurer un fournisseur LLM réel (par exemple un serveur Ollama local) au lieu de \texttt{mock} ;
+  \item préparer puis approuver le plan de requête, lancer le workflow et conserver le rapport produit ;
+  \item vérifier manuellement un échantillon des passages extraits, citations et lacunes avec l'encadrant ;
+  \item constituer le jeu de référence annoté et mesurer les erreurs avant de tirer une conclusion sur les performances.
+\end{enumerate}
+
+\begin{successbox}
+Le premier essai PubMed réel est une étape de validation technique franchie. La prochaine validation déterminante est un parcours complet sur une thèse candidate, puis une revue académique des résultats.
+\end{successbox}
+
+\section{Reproductibilité et documents associés}
+Les étapes détaillées sont décrites dans \texttt{docs/STEP\_01\_REPORT.md} à \texttt{docs/STEP\_14\_REPORT.md}. L'évaluation structurée est dans \texttt{evaluation/results/summary.json}. Le projet recommande de compiler ce rapport avec LuaLaTeX :
+\begin{verbatim}
+lualatex docs/rapport_avancement.tex
+\end{verbatim}
+
+\vfill
+\begin{center}
+\color{muted}\small Rapport technique d'avancement — AutoResearch\\
+Les résultats présentés sont limités aux vérifications explicitement décrites dans ce document.
+\end{center}
+\end{document}

@@ -1,0 +1,37 @@
+{
+  "provisional": true,
+  "documents": [
+    {"chunk_id": "hf:nyha", "article_id": "fixture:hf", "section": "population", "text": "Adults with chronic heart failure were grouped by New York Heart Association functional class. Participants in NYHA class III had more severe symptoms than participants in NYHA class II.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:lvef", "article_id": "fixture:hf", "section": "population", "text": "The study enrolled patients with heart failure and a left ventricular ejection fraction below 40 percent. Reduced ejection fraction defined the HFrEF population.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:sglt2", "article_id": "fixture:hf", "section": "intervention", "text": "SGLT2 inhibitor treatment in chronic heart failure was evaluated for heart failure hospitalization and worsening renal function in patients with chronic kidney disease.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:sex", "article_id": "fixture:hf", "section": "population", "text": "Women represented 29 percent of trial participants. The report described sex distribution and noted that female enrollment was lower than male enrollment.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:followup", "article_id": "fixture:hf", "section": "methods", "text": "Median follow-up lasted 24 months. The prespecified primary endpoint was cardiovascular death or hospitalization for heart failure.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:telemonitoring", "article_id": "fixture:hf", "section": "intervention", "text": "Home telemonitoring after a heart failure admission recorded daily weight and symptoms. The study measured readmission within 90 days.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:elderly", "article_id": "fixture:hf", "section": "population", "text": "The cohort included adults aged 75 years or older with heart failure and frailty. Functional status and comorbidity burden were recorded.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:funding", "article_id": "fixture:hf", "section": "other", "text": "The clinical trial received public research funding. The authors reported no industry funding for the analysis.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:setting", "article_id": "fixture:hf", "section": "methods", "text": "Recruitment took place in outpatient cardiology clinics across five hospitals in Morocco. The study used a multicenter ambulatory setting.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "hf:outcome", "article_id": "fixture:hf", "section": "results", "text": "The primary outcome was all-cause mortality. Secondary outcomes included quality of life measured using a validated questionnaire.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:af", "article_id": "fixture:af", "section": "abstract", "text": "Atrial fibrillation ablation was compared with medication for rhythm control. Outcomes included stroke, bleeding, and arrhythmia recurrence.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:mi", "article_id": "fixture:mi", "section": "abstract", "text": "The myocardial infarction registry assessed revascularization timing, recurrent ischemia, and cardiovascular mortality.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:bp", "article_id": "fixture:bp", "section": "abstract", "text": "Adults with resistant hypertension received a combination of antihypertensive drugs. Clinic blood pressure was measured at follow-up.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:valve", "article_id": "fixture:valve", "section": "abstract", "text": "The valve disease study compared surgical and transcatheter procedures. The primary endpoint combined death and rehospitalization.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:rehab", "article_id": "fixture:rehab", "section": "abstract", "text": "Cardiac rehabilitation included supervised exercise training, risk factor education, and quality of life assessment.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:renal", "article_id": "fixture:renal", "section": "abstract", "text": "Chronic kidney disease progression was measured using estimated glomerular filtration rate and albuminuria.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:diabetes", "article_id": "fixture:diabetes", "section": "abstract", "text": "Diabetes treatment with SGLT2 inhibitors was studied for glycemic control and kidney outcomes.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:stroke", "article_id": "fixture:stroke", "section": "abstract", "text": "The stroke cohort assessed disability, age, sex distribution, and follow-up after hospital discharge.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:trial", "article_id": "fixture:trial", "section": "methods", "text": "A randomized trial compared two interventions in adults. The protocol prespecified a primary endpoint and a 12 month follow-up.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}},
+    {"chunk_id": "distractor:older", "article_id": "fixture:older", "section": "abstract", "text": "Older adults with several comorbidities were recruited from outpatient clinics. Frailty was measured with a standard index.", "metadata": {"document_type": "article", "source": "synthetic-fixture"}}
+  ],
+  "questions": [
+    {"query": "Which NYHA functional class describes severe symptoms in chronic heart failure?", "expected_chunk_id": "hf:nyha"},
+    {"query": "What left ventricular ejection fraction threshold defines HFrEF?", "expected_chunk_id": "hf:lvef"},
+    {"query": "SGLT2 inhibitor hospitalization and renal outcomes in heart failure with kidney disease", "expected_chunk_id": "hf:sglt2"},
+    {"query": "What percentage of participants were women and how was female enrollment reported?", "expected_chunk_id": "hf:sex"},
+    {"query": "How long was median follow-up and what was the primary cardiovascular endpoint?", "expected_chunk_id": "hf:followup"},
+    {"query": "Home telemonitoring daily weight symptoms and 90-day readmission after heart failure hospitalization", "expected_chunk_id": "hf:telemonitoring"},
+    {"query": "Heart failure population aged 75 or older with frailty and comorbidities", "expected_chunk_id": "hf:elderly"},
+    {"query": "Was the heart failure analysis publicly funded or industry funded?", "expected_chunk_id": "hf:funding"},
+    {"query": "What country and outpatient multicenter setting did the cardiology study use?", "expected_chunk_id": "hf:setting"},
+    {"query": "All-cause mortality as primary outcome and questionnaire quality of life", "expected_chunk_id": "hf:outcome"}
+  ]
+}

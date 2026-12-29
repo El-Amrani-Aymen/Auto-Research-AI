@@ -1,17 +1,30 @@
-# Jeu de référence annoté
+# Jeu de référence de l’extraction
 
-L'étape 6 attend 30 articles annotés par un humain, sélectionnés depuis une revue systématique ou méta-analyse du sous-domaine MVP (insuffisance cardiaque). Aucun fichier d'annotations humaines n'a été fourni dans le dépôt à la date du rapport d'étape. Ne pas utiliser les fixtures PubMed comme vérité terrain : elles contiennent des sources, pas des annotations expertes.
+## Choix retenu pour le PFA
 
-## Format
+Le jeu de 30 annotations humaines est dispensé pour cette démonstration selon la décision B15 de `docs/SPEC.md`. Le parcours normal de l’application n’en a pas besoin. Le F1 d’extraction réelle reste **non mesuré**.
 
-Fournir un fichier JSONL UTF-8, une `ExtractionCard` par ligne, avec `article_id` stable et unique. Pour chaque valeur non nulle, inclure une preuve exacte (`field`, `chunk_id`, `quote`). Les valeurs absentes restent `null` (ou listes vides). Les champs cardiologiques sont définis dans `autoresearch.models.ExtractionCard`.
+## Démonstration logicielle
 
-## Mesure
+`demo_synthetic_30.jsonl` contient 30 fiches entièrement fictives. Le fichier de prédictions correspondant comporte quatre erreurs contrôlées. Ces fichiers vérifient le format JSONL et le calculateur de métriques ; ils ne représentent pas des articles médicaux et ne mesurent pas la qualité du modèle.
 
-Après annotation et génération des prédictions, exécuter :
+```powershell
+uv run python -m autoresearch.extraction_metrics `
+  --reference evaluation/reference/demo_synthetic_30.jsonl `
+  --predictions evaluation/predictions/demo_synthetic_30.jsonl `
+  --output evaluation/results/demo_synthetic_metrics.json
+```
+
+Le résultat est dans `evaluation/results/demo_synthetic_metrics.json`. Le F1 micro synthétique de 0,9766 est uniquement un résultat de démonstration du calcul ; il ne constitue pas une mesure de performance médicale.
+
+## Évaluation scientifique ultérieure (facultative pour ce PFA)
+
+Pour mesurer le F1 réel plus tard, fournir un JSONL UTF-8 avec une `ExtractionCard` par document et un `article_id` stable et unique. Pour chaque valeur non nulle, ajouter une preuve exacte (`field`, `chunk_id`, `quote`). Les valeurs absentes restent `null` ou des listes vides. Les champs sont définis dans `autoresearch.models.ExtractionCard`.
+
+Après annotation humaine et génération des prédictions, utiliser :
 
 ```text
 python -m autoresearch.extraction_metrics --reference evaluation/reference/heart_failure_30.jsonl --predictions evaluation/predictions/heart_failure_30.jsonl --output evaluation/results/extraction_step_06.json
 ```
 
-Le script écrit précision, rappel et F1 par champ ainsi qu'en micro-moyenne. Comparaison normalisée Unicode, casse et espaces; les listes sont évaluées comme ensembles d'éléments exacts. Le score ne doit être interprété qu'après contrôle des annotations et accord de l'encadrant sur le seuil.
+Le script calcule précision, rappel et F1 par champ ainsi qu’en micro-moyenne. Le seuil ne doit être revendiqué qu’après vérification des annotations et accord de l’encadrant.

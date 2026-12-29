@@ -1,0 +1,21 @@
+{
+  "_fixture_note": "Pruned metadata captured from a live official HAL API search on 2026-11-25; abstract_s omitted from this test sample.",
+  "response": {
+    "numFound": 101,
+    "start": 0,
+    "docs": [
+      {
+        "docid": "2499104",
+        "halId_s": "tel-02499104",
+        "label_s": "Fiona Caulfield. Qualitativ research in cardiology. Université Bourgogne Franche-Comté, 2019.",
+        "title_s": ["Qualitativ research in cardiology", "La recherche qualitative en cardiologie"],
+        "authFullName_s": ["Fiona Caulfield"],
+        "producedDateY_i": 2019,
+        "doiId_s": "10.70675/8c9e5a32z9198z48c0z96b1ze069a4b9c5f7",
+        "uri_s": "https://theses.hal.science/tel-02499104v1",
+        "fileMain_s": "https://theses.hal.science/tel-02499104/document",
+        "docType_s": "THESE"
+      }
+    ]
+  }
+}

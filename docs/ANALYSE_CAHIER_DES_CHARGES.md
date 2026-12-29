@@ -6,6 +6,14 @@ AutoResearch vise à aider des étudiants et encadrants à explorer la littérat
 
 Le périmètre du MVP est la cardiologie. Le sous-domaine doit être fixé avant la construction du jeu de référence ; le cahier propose l’insuffisance cardiaque.
 
+## Clarification utilisateur — 25 novembre 2026
+
+L'utilisateur précise que le parcours attendu doit partir de la thèse d'un candidat, rechercher aussi des thèses antérieures disponibles en ligne, comparer les travaux, identifier des lacunes et proposer des sujets de thèse. Cette clarification complète le cahier : dans la copie versionnée sous `docs/SPEC.md`, les sources de collecte citées sont PubMed, Europe PMC, PMC et OpenAlex (section 9) et le modèle porte des `Article`; le document parle de proposer des problématiques de thèse à partir de la littérature, mais ne définit pas de connecteur à des dépôts de thèses. Le site source et le format d'entrée de la thèse candidate restent à préciser avant de construire cette partie.
+
+Le jeu de 30 articles mentionné en B12/B13 est un jeu d'évaluation ponctuel avec annotations humaines, pas un lot à fournir à chaque exécution de l'application. Puisque le parcours cible inclut des thèses, il faut décider si ce jeu d'évaluation reste constitué d'articles médicaux ou s'il devient un échantillon de thèses annotées. Il ne faut pas confondre ces annotations de référence avec les documents à analyser en usage normal.
+
+Le logiciel actuel a implémenté les connecteurs d'articles, le nettoyage, la planification PubMed et une extraction de champs. Il ne collecte pas encore de thèses en ligne et ne met pas encore en œuvre les agents de synthèse, de détection de gaps et de proposition de problématiques.
+
 ## Ce qui est bien cadré
 
 - Un ordre de réalisation par étapes avec des barrières de validation humaines.
@@ -35,6 +43,8 @@ L’étape 0 établit la structure et les contrôles. Les fondations de l’éta
 - Identifier le validateur clinique pour les gaps et les problématiques.
 - Fournir l’URL du dépôt distant si l’équipe attend une CI exécutée sur GitHub ; aucun remote n’est configuré localement.
 - Fixer avec l’encadrant le seuil minimal d’extraction proposé (F1 0,70) à l’étape 6.
+- Préciser le dépôt de thèses en ligne à interroger et le format de la thèse candidate (fichier, URL ou texte/sujet).
+- Décider si le jeu d'évaluation de 30 documents reste composé d'articles ou doit représenter des thèses, conformément au parcours voulu.
 
 ## Interprétation d’exécution
 

@@ -19,14 +19,19 @@ def create_llm_client(settings: Settings) -> LLMClient:
         provider = MockLLM()
     elif settings.llm_provider == "ollama":
         provider = OllamaProvider(
-            create_http_client(settings),
+            create_http_client(
+                settings, timeout_seconds=settings.llm_timeout_seconds, retry_attempts=0
+            ),
             base_url=settings.llm_base_url or "http://localhost:11434",
+            context_tokens=settings.llm_context_tokens,
         )
     else:
         if settings.llm_base_url is None:
             raise ValueError("LLM_BASE_URL is required for the openai_compatible provider")
         provider = OpenAICompatibleProvider(
-            create_http_client(settings),
+            create_http_client(
+                settings, timeout_seconds=settings.llm_timeout_seconds, retry_attempts=0
+            ),
             base_url=settings.llm_base_url,
             api_key=settings.llm_api_key,
         )

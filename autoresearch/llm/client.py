@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from threading import Lock
 from typing import Any, TypeVar
 
 from pydantic import BaseModel, ValidationError
@@ -13,6 +14,13 @@ from autoresearch.cache.disk import DiskCache
 from autoresearch.llm.providers import LLMProvider, ProviderResponse
 
 T = TypeVar("T", bound=BaseModel)
+INPUT_TOKEN_BYTES_ESTIMATE = 2
+
+
+def estimate_input_tokens(text: str) -> int:
+    """Estimate prompt tokens conservatively without treating every byte as one token."""
+    encoded_bytes = len(text.encode("utf-8"))
+    return max(1, (encoded_bytes + INPUT_TOKEN_BYTES_ESTIMATE - 1) // INPUT_TOKEN_BYTES_ESTIMATE)
 
 
 class InvalidLLMOutput(RuntimeError):
@@ -40,6 +48,14 @@ class LLMClient:
         self.budget = budget
         self.max_retries = max_retries
         self.default_output_tokens = default_output_tokens
+        self._provider_call_count = 0
+        self._counter_lock = Lock()
+
+    @property
+    def provider_call_count(self) -> int:
+        """Count provider invocations, including retries but excluding cache hits."""
+        with self._counter_lock:
+            return self._provider_call_count
 
     def generate_json(
         self,
@@ -75,12 +91,22 @@ class LLMClient:
         )
         error_message = ""
         for attempt in range(self.max_retries + 1):
-            estimated_input_tokens = max(1, len(current_prompt.encode("utf-8")))
-            self.budget.reserve(estimated_input_tokens + output_tokens)
-            response: ProviderResponse = self.provider.complete(
-                current_prompt, model=self.model, params=call_params
+            reservation = estimate_input_tokens(current_prompt) + output_tokens
+            self.budget.reserve(reservation)
+            with self._counter_lock:
+                self._provider_call_count += 1
+            try:
+                response: ProviderResponse = self.provider.complete(
+                    current_prompt, model=self.model, params=call_params
+                )
+            except Exception:
+                self.budget.release(reservation)
+                raise
+            self.budget.record_usage(
+                response.input_tokens,
+                response.output_tokens,
+                reservation=reservation,
             )
-            self.budget.record_usage(response.input_tokens, response.output_tokens)
             try:
                 parsed = response_model.model_validate_json(response.content)
             except (ValidationError, ValueError) as exc:

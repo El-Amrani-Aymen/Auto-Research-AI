@@ -138,6 +138,7 @@ def test_all_connectors_obey_search_fetch_contract(connector_name: str, tmp_path
     if connector_name == "openalex":
         assert articles[0].abstract == "A study abstract."
         assert articles[0].license == "cc-by"
+        assert "search.title_abstract_keywords=" in transport.urls[0]
     assert len(transport.urls) == 2
 
 
